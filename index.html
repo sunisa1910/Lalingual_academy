@@ -3,194 +3,218 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>laLingual Academy | English lessons for every age</title>
+<title>lalingual Academy | English lessons for every age</title>
 <meta name="description" content="Private and small-group English lessons, online or in person. Speaking, IELTS and level-based courses from A1 to C1. Book a free trial lesson." />
 <link rel="icon" type="image/png" href="images/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Trirong:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/noto-serif-thai-thai-800-normal.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+  /* Self-hosted fonts (SIL Open Font License) */
+  @font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/fraunces-latin-600-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-weight: 800; font-style: normal; font-display: swap; src: url(fonts/fraunces-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Fraunces"; font-weight: 800; font-style: italic; font-display: swap; src: url(fonts/fraunces-latin-800-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Serif Thai"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-thai-thai-600-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Serif Thai"; font-weight: 800; font-display: swap; src: url(fonts/noto-serif-thai-thai-800-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Plex Thai"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Plex Thai"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+  @font-face { font-family: "Plex Thai"; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+  @font-face { font-family: "Plex Thai"; font-weight: 600; font-display: swap; src: url(fonts/ibm-plex-sans-thai-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+
   :root {
-    --ink: #15224A;        /* text, headings */
-    --ink-soft: #4A5677;   /* secondary text */
-    --blue: #2F5BE0;       /* logo blue: actions, links */
-    --blue-deep: #1F44B8;  /* hover */
-    --pen: #EE4470;        /* logo pink: only the teacher's pen marks */
-    --paper: #FFFFFF;
-    --sheet: #F3F6FC;      /* cool section ground */
-    --rule: #DCE3F2;       /* lines, borders */
-    --serif: "Trirong", Georgia, serif;
-    --sans: "IBM Plex Sans Thai", system-ui, sans-serif;
-    --hand: "Mali", cursive;
-    --wrap: 1160px;
+    /* Taken from the logo */
+    --navy: #152145;
+    --navy-2: #24325E;
+    --pink: #E73963;       /* the "la" pink: accents, marks */
+    --pink-btn: #D22C57;   /* slightly deeper for white-text buttons (contrast) */
+    --blush: #FCEFF3;      /* light pink section ground */
+    --white: #FFFFFF;
+    --muted: #535C78;
+    --rule: #E4E6EE;
+    --serif: "Fraunces", "Serif Thai", Georgia, serif;
+    --sans: "Plex Thai", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.7; color: var(--navy); background: var(--white); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; display: block; }
-  a { color: var(--blue); }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
-  h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.18; }
-  h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
-  h3 { font-size: 1.25rem; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 800; line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+  :lang(th) h1, :lang(th) h2, :lang(th) h3 { line-height: 1.35; letter-spacing: 0; }
+  h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+  h3 { font-size: 1.3rem; }
   p { margin: 0; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34em; }
-  .section { padding: 96px 0; }
-  .section--sheet { background: var(--sheet); }
-  .section-head { max-width: 40em; margin-bottom: 48px; }
-  .section-head p { margin-top: 14px; color: var(--ink-soft); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 33em; }
+  .section { padding: 104px 0; }
+  .head { max-width: 38em; margin-bottom: 56px; }
+  .head p { margin-top: 16px; color: var(--muted); font-size: 1.08rem; }
+
+  /* Open-book mark (the dot of the "i" in the logo) */
+  .book { display: inline-block; width: 22px; height: 14px; color: var(--pink); flex: none; }
 
   /* Buttons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 1rem/1 var(--sans); padding: 16px 24px; border-radius: 10px; text-decoration: none; border: 2px solid transparent; transition: background-color .15s, color .15s, border-color .15s; cursor: pointer; }
-  .btn--primary { background: var(--blue); color: #fff; }
-  .btn--primary:hover { background: var(--blue-deep); }
-  .btn--ghost { color: var(--ink); border-color: var(--rule); background: #fff; }
-  .btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
-  .btn--line { background: #06C755; color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 1.06rem/1 var(--sans); padding: 17px 28px; border-radius: 4px; text-decoration: none; border: 2px solid transparent; transition: background-color .15s, color .15s, border-color .15s; }
+  .btn--pink { background: var(--pink-btn); color: #fff; }
+  .btn--pink:hover { background: #B52049; }
+  .btn--navy { border-color: var(--navy); color: var(--navy); background: transparent; }
+  .btn--navy:hover { background: var(--navy); color: #fff; }
+  .btn--line { background: #06C755; color: #fff; width: 100%; }
   .btn--line:hover { background: #05a647; }
 
   /* Header */
-  .header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-  .header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
-  .logo img { height: 48px; width: auto; }
-  .nav { display: flex; gap: 4px; }
-  .nav a { color: var(--ink); text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 500; font-size: .97rem; }
-  .nav a:hover { background: var(--sheet); }
-  .header-actions { display: flex; align-items: center; gap: 12px; }
-  .lang { display: flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
-  .lang button { font: 600 .82rem var(--sans); border: 0; background: #fff; color: var(--ink-soft); padding: 7px 11px; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .header .btn { padding: 12px 18px; font-size: .95rem; }
-  .menu-btn { display: none; background: none; border: 1px solid var(--rule); border-radius: 8px; padding: 8px; cursor: pointer; color: var(--ink); }
-  .mobile-nav { display: none; border-top: 1px solid var(--rule); padding: 12px 24px 20px; background: #fff; }
-  .mobile-nav a { display: block; padding: 12px 4px; color: var(--ink); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--sheet); }
+  .header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+  .header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 20px; }
+  .logo img { height: 50px; width: auto; }
+  .nav { display: flex; gap: 30px; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: .98rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .nav a:hover { border-color: var(--pink); }
+  .header-actions { display: flex; align-items: center; gap: 14px; }
+  .lang { display: flex; gap: 2px; font-weight: 600; font-size: .9rem; }
+  .lang button { font: inherit; border: 0; background: none; color: var(--muted); padding: 6px 8px; cursor: pointer; border-bottom: 2px solid transparent; }
+  .lang button[aria-pressed="true"] { color: var(--navy); border-color: var(--pink); }
+  .header .btn { padding: 13px 20px; font-size: .97rem; }
+  .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--navy); }
+  .mobile-nav { display: none; border-top: 1px solid var(--rule); padding: 8px 24px 24px; background: #fff; }
+  .mobile-nav a { display: block; padding: 14px 0; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--rule); }
+  .mobile-nav .btn { margin-top: 18px; width: 100%; border-bottom: 0; }
   .mobile-nav.open { display: block; }
 
   /* Hero */
-  .hero { padding: 80px 0 96px; overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
-  .hero h1 { max-width: 13em; }
-  .hero .lede { margin-top: 22px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 40px 0 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: .97rem; }
-  .facts li { display: flex; align-items: center; gap: 8px; }
-  .facts svg { color: var(--blue); flex: none; }
+  .hero { padding: 72px 0 0; }
+  .hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: end; }
+  .hero-copy { padding-bottom: 96px; }
+  .hero .lede { margin-top: 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+  .hero-visual { position: relative; align-self: stretch; min-height: 560px; }
+  .hero-photo { position: absolute; inset: 0 0 0 48px; background: var(--blush); overflow: hidden; border-radius: 4px 4px 0 0; }
+  .hero-photo::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 100%; background: var(--pink); z-index: 1; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 20%; }
 
-  /* The marked exercise sheet: the signature element */
-  .sheet { position: relative; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 34px 32px 34px 64px; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -24px rgba(21,34,74,.28); transform: rotate(-1.2deg);
-    background-image: repeating-linear-gradient(to bottom, transparent 0 39px, #E3EAF8 39px 40px); background-position: 0 22px; }
-  .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 44px; width: 2px; background: rgba(238,68,112,.45); }
-  .sheet-title { font-family: var(--sans); font-weight: 600; font-size: .95rem; color: var(--ink-soft); line-height: 40px; }
-  .sheet-line { font-family: var(--serif); font-size: 1.3rem; line-height: 40px; position: relative; }
-  .sheet-line .num { position: absolute; left: -40px; font-family: var(--sans); font-size: .85rem; color: var(--ink-soft); }
-  .wrong { position: relative; white-space: nowrap; }
-  .wrong::after { content: ""; position: absolute; left: -3px; right: -3px; top: 54%; height: 2.5px; background: var(--pen); border-radius: 2px; transform-origin: left; animation: strike .45s .6s ease-out both; }
-  .fix { position: absolute; left: 0; top: -26px; font-family: var(--hand); font-size: 1.05rem; color: var(--pen); white-space: nowrap; animation: write .4s 1.05s ease-out both; }
-  .tick { color: var(--pen); font-family: var(--hand); margin-left: 10px; animation: write .3s 1.5s ease-out both; }
-  .note { margin-top: 10px; font-family: var(--hand); color: var(--pen); font-size: 1.05rem; line-height: 1.5; animation: write .4s 1.8s ease-out both; }
-  .sheet-photo { position: absolute; right: -18px; bottom: -40px; width: 132px; height: 132px; border-radius: 50%; border: 5px solid #fff; overflow: hidden; box-shadow: 0 12px 24px -12px rgba(21,34,74,.35); transform: rotate(1.2deg); }
-  .sheet-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-  @keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes write { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .wrong::after, .fix, .tick, .note { animation: none; } }
+  /* Homework card: corrections in the logo's pink italic */
+  .marked { position: absolute; left: 0; bottom: 48px; width: min(380px, 92%); background: #fff; border-radius: 4px; padding: 22px 24px 20px; box-shadow: 0 20px 40px -18px rgba(21,33,69,.45); z-index: 2; }
+  .marked-title { font-size: .9rem; font-weight: 600; color: var(--muted); }
+  .marked-line { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.12rem; line-height: 1.4; margin-top: 18px; color: var(--navy); }
+  .marked-line .wrong { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 2.5px; color: var(--muted); }
+  .marked-line .fix { font-style: italic; font-weight: 800; color: var(--pink); margin-left: 6px; }
+  .marked-note { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); font-family: var(--serif); font-style: italic; font-weight: 800; color: var(--pink); font-size: 1rem; }
+  :lang(th) .marked-note { font-style: normal; font-weight: 600; }
 
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
-  .steps li { counter-increment: step; border-top: 2px solid var(--ink); padding-top: 20px; }
-  .steps li::before { content: counter(step); display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 600; color: var(--blue); line-height: 1; margin-bottom: 14px; }
-  .steps h3 { font-size: 1.15rem; }
-  .steps p { margin-top: 8px; color: var(--ink-soft); font-size: .97rem; }
+  /* Facts band */
+  .band { background: var(--navy); color: #fff; }
+  .band ul { list-style: none; margin: 0 auto; padding: 30px 24px; max-width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .band li { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 1.05rem; }
+  .band .book { width: 28px; height: 18px; }
+
+  /* Steps (a real sequence) */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-family: "Fraunces", serif; font-style: italic; font-weight: 800; font-size: 4.2rem; line-height: 1; color: var(--pink); margin-bottom: 18px; }
+  .steps h3 { padding-bottom: 12px; border-bottom: 2px solid var(--navy); margin-bottom: 14px; }
+  .steps p { color: var(--muted); font-size: .98rem; }
 
   /* Courses */
-  .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
-  .course { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
-  .course:nth-child(-n+2) { border-top: 1px solid var(--rule); }
-  .course h3 { font-size: 1.3rem; }
-  .course .level { font-size: .88rem; font-weight: 600; color: var(--blue); background: #E9EFFD; padding: 3px 10px; border-radius: 99px; align-self: start; white-space: nowrap; }
-  .course p { grid-column: 1 / -1; color: var(--ink-soft); font-size: .98rem; max-width: 32em; }
-  .courses-foot { margin-top: 36px; color: var(--ink-soft); }
-
-  /* Four skills, from the logo */
-  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .skill { background: #fff; border-radius: 14px; padding: 28px 24px; border: 1px solid var(--rule); }
-  .skill-icon { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--blue); color: var(--blue); display: grid; place-items: center; margin-bottom: 18px; }
-  .skill:nth-child(odd) .skill-icon { border-color: var(--pen); color: var(--pen); }
-  .skill p { margin-top: 8px; color: var(--ink-soft); font-size: .97rem; }
-
-  /* Tutor */
-  .tutor .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
-  .tutor-photo { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--sheet); }
-  .tutor-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-  .tutor .lede { margin-top: 18px; }
-  .creds { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .creds li { display: flex; gap: 12px; align-items: baseline; }
-  .creds li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); transform: translateY(-2px); }
-  .todo { outline: 2px dashed var(--pen); outline-offset: 3px; border-radius: 3px; }
+  .courses-sec { background: var(--blush); }
+  .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .course { background: #fff; border-radius: 4px; padding: 32px 32px 30px; border-top: 4px solid var(--navy); display: flex; flex-direction: column; }
+  .course:nth-child(3) { border-top-color: var(--pink); }
+  .course-top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .course h3 { font-size: 1.55rem; }
+  .level { flex: none; font-family: "Fraunces", serif; font-style: italic; font-weight: 800; color: var(--pink); font-size: 1.05rem; white-space: nowrap; }
+  :lang(th) .level.th { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: .95rem; }
+  .course p { margin-top: 12px; color: var(--muted); }
 
   /* Levels */
-  .levels { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 8px; }
-  .lvl { padding: 18px 16px 0; border-left: 1px solid var(--rule); }
-  .lvl:first-child { border-left: 0; padding-left: 0; }
-  .lvl b { display: block; font-family: var(--serif); font-size: 1.6rem; color: var(--ink); }
-  .lvl span { font-size: .93rem; color: var(--ink-soft); }
-  .lvl-bar { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #BFD0F8, var(--blue)); }
+  .levels-wrap { margin-top: 88px; display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: end; }
+  .levels-wrap p { margin-top: 12px; color: var(--muted); }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 8px; }
+  .lvl i { display: block; border-radius: 3px 3px 0 0; }
+  .lvl:nth-child(1) i { height: 28px; background: #C9CEDD; }
+  .lvl:nth-child(2) i { height: 52px; background: #9BA3BD; }
+  .lvl:nth-child(3) i { height: 76px; background: #66729A; }
+  .lvl:nth-child(4) i { height: 100px; background: var(--navy-2); }
+  .lvl:nth-child(5) i { height: 124px; background: var(--navy); }
+  .lvl b { display: block; font-family: "Fraunces", serif; font-weight: 800; font-size: 1.5rem; margin-top: 10px; }
+  .lvl span { font-size: .9rem; color: var(--muted); line-height: 1.35; display: block; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--navy); }
+  .skill { padding: 32px 28px 8px 0; }
+  .skill + .skill { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .skill svg { color: var(--pink); margin-bottom: 18px; }
+  .skill p { margin-top: 8px; color: var(--muted); font-size: .98rem; }
+
+  /* Tutor */
+  .tutor .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+  .tutor-photo { position: relative; }
+  .tutor-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 4px; position: relative; z-index: 1; }
+  .tutor-photo::after { content: ""; position: absolute; inset: 24px -24px -24px 24px; background: var(--pink); border-radius: 4px; }
+  .tutor .lede { margin-top: 20px; }
+  .creds { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
+  .creds li { display: flex; gap: 14px; align-items: center; font-weight: 600; }
+  .todo { outline: 2px dashed var(--pink); outline-offset: 4px; }
 
   /* Contact */
-  .contact { background: var(--ink); color: #fff; }
-  .contact .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
-  .contact h2 { color: #fff; }
-  .contact .lede { color: #C9D2EA; margin-top: 16px; }
-  .contact-box { background: #fff; color: var(--ink); border-radius: 16px; padding: 30px; }
-  .contact-box .btn { width: 100%; justify-content: center; }
-  .contact-box p { color: var(--ink-soft); font-size: .95rem; margin-top: 16px; }
-  .contact-box ul { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; font-size: .97rem; }
+  .contact { background: var(--navy); color: #fff; }
+  .contact .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+  .contact .lede { color: #C5CBE0; margin-top: 18px; }
+  .contact-logo { height: 46px; width: auto; margin-bottom: 36px; }
+  .contact-box { background: #fff; color: var(--navy); border-radius: 4px; padding: 32px; border-top: 6px solid var(--pink); }
+  .contact-box h3 { font-size: 1.35rem; margin-bottom: 18px; }
+  .contact-box .small { color: var(--muted); font-size: .95rem; margin-top: 14px; }
+  .contact-box ul { list-style: none; margin: 22px 0 0; padding: 20px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; font-size: .98rem; }
 
   /* Footer */
-  .footer { padding: 40px 0; border-top: 1px solid var(--rule); font-size: .93rem; color: var(--ink-soft); }
-  .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+  .footer { padding: 36px 0; font-size: .93rem; color: var(--muted); }
+  .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
   .footer img { height: 34px; width: auto; }
-  .footer nav { display: flex; gap: 20px; }
-  .footer a { color: var(--ink-soft); text-decoration: none; }
-  .footer a:hover { color: var(--blue); }
+  .footer nav { display: flex; gap: 24px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: var(--pink); }
 
   /* Responsive */
-  @media (max-width: 980px) {
+  @media (max-width: 1000px) {
     .nav, .header .btn { display: none; }
     .menu-btn { display: inline-flex; }
-    .hero .wrap, .tutor .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 56px; }
-    .hero { padding-top: 48px; }
-    .sheet { max-width: 520px; }
+    .hero .wrap, .tutor .wrap, .contact .wrap, .levels-wrap { grid-template-columns: 1fr; }
+    .hero-copy { padding-bottom: 8px; }
+    .hero-visual { min-height: 460px; }
     .steps, .skills { grid-template-columns: 1fr 1fr; }
+    .skill:nth-child(3) { padding-left: 0; border-left: 0; }
     .courses { grid-template-columns: 1fr; }
-    .course:nth-child(2) { border-top: 0; }
-    .tutor-photo { max-width: 420px; }
-    .section { padding: 72px 0; }
+    .band ul { grid-template-columns: 1fr; gap: 12px; }
+    .section { padding: 80px 0; }
+    .tutor-photo { max-width: 400px; }
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
-    .logo img { height: 36px; }
+    .header .wrap { height: 70px; }
+    .logo img { height: 38px; }
+    .hero { padding-top: 40px; }
+    .hero-actions .btn { width: 100%; }
+    .hero-visual { min-height: 440px; margin: 0 -24px; }
+    .hero-photo { inset: 0 0 0 24px; }
+    .marked { left: 12px; bottom: 24px; width: calc(100% - 36px); }
     .steps, .skills { grid-template-columns: 1fr; }
-    .levels { grid-template-columns: 1fr; gap: 0; }
-    .lvl, .lvl:first-child { border-left: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 16px; align-items: baseline; }
-    .lvl b { font-size: 1.3rem; min-width: 2.2em; }
-    .sheet { padding: 30px 20px 30px 52px; }
-    .sheet::before { left: 36px; }
-    .sheet-line .num { left: -32px; }
-    .sheet-line { font-size: 1.12rem; }
-    .note { padding-right: 86px; }
-    .sheet-photo { width: 96px; height: 96px; right: -6px; bottom: -36px; }
-    .hero-actions .btn { width: 100%; justify-content: center; }
+    .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .course { padding: 26px 22px; }
+    .levels { gap: 4px; }
+    .lvl span { font-size: .78rem; }
+    .tutor-photo { margin-right: 24px; }
   }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 22 14"><path fill="currentColor" d="M0 1.5C3.5.2 7.3.4 10.2 2.3V14C7.3 12.3 3.5 12 0 13.2zM22 1.5C18.5.2 14.7.4 11.8 2.3V14c2.9-1.7 6.7-2 10.2-.8z"/></symbol>
+</svg>
+
 <header class="header">
   <div class="wrap">
-    <a href="#top" class="logo"><img src="images/logo.png" alt="laLingual Academy" width="252" height="88" /></a>
+    <a href="#top" class="logo"><img src="images/logo.png" alt="lalingual Academy" width="179" height="50" /></a>
     <nav class="nav" aria-label="Main">
       <a href="#how" data-i18n="nav_how"></a>
       <a href="#courses" data-i18n="nav_courses"></a>
@@ -202,9 +226,9 @@
         <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a href="#contact" class="btn btn--primary" data-i18n="cta_trial"></a>
+      <a href="#contact" class="btn btn--pink" data-i18n="cta_trial"></a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
@@ -212,44 +236,45 @@
     <a href="#how" data-i18n="nav_how"></a>
     <a href="#courses" data-i18n="nav_courses"></a>
     <a href="#tutor" data-i18n="nav_tutor"></a>
-    <a href="#contact" data-i18n="cta_trial"></a>
+    <a href="#contact" class="btn btn--pink" data-i18n="cta_trial"></a>
   </nav>
 </header>
 
 <main id="top">
 
-  <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <h1 data-i18n="hero_t" data-html></h1>
         <p class="lede" data-i18n="hero_p"></p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn--primary" data-i18n="cta_trial"></a>
-          <a href="#courses" class="btn btn--ghost" data-i18n="btn_courses"></a>
+          <a href="#contact" class="btn btn--pink" data-i18n="cta_trial"></a>
+          <a href="#courses" class="btn btn--navy" data-i18n="btn_courses"></a>
         </div>
-        <ul class="facts">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="fact1"></span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="fact2"></span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="fact3"></span></li>
-        </ul>
       </div>
-
-      <figure class="sheet" aria-label="Example of teacher feedback on a student's sentence" style="margin:0">
-        <div class="sheet-title" data-i18n="sheet_title"></div>
-        <p class="sheet-line"><span class="num">1.</span>She <span class="wrong">don't<span class="fix" aria-hidden="true">doesn't</span></span> like coffee.</p>
-        <p class="sheet-line"><span class="num">2.</span>I have lived here <span class="wrong">since<span class="fix" aria-hidden="true">for</span></span> two years.</p>
-        <p class="sheet-line"><span class="num">3.</span>Could you help me, please?<span class="tick" aria-hidden="true">✓</span></p>
-        <p class="note" data-i18n="sheet_note"></p>
-        <div class="sheet-photo"><img src="images/tutor.jpg" alt="" /></div>
-      </figure>
+      <div class="hero-visual">
+        <div class="hero-photo"><img src="images/tutor.jpg" alt="" /></div>
+        <figure class="marked" style="margin:0">
+          <figcaption class="marked-title" data-i18n="sheet_title"></figcaption>
+          <p class="marked-line">She <span class="wrong">don't</span><span class="fix">doesn't</span> like coffee.</p>
+          <p class="marked-line">I've lived here <span class="wrong">since</span><span class="fix">for</span> two years.</p>
+          <p class="marked-note" data-i18n="sheet_note"></p>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="section section--sheet" id="how">
+  <div class="band">
+    <ul>
+      <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span data-i18n="fact1"></span></li>
+      <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span data-i18n="fact2"></span></li>
+      <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span data-i18n="fact3"></span></li>
+    </ul>
+  </div>
+
+  <section class="section" id="how">
     <div class="wrap">
-      <div class="section-head">
+      <div class="head">
         <h2 data-i18n="how_t"></h2>
         <p data-i18n="how_p"></p>
       </div>
@@ -262,95 +287,94 @@
     </div>
   </section>
 
-  <!-- Courses -->
-  <section class="section" id="courses">
+  <section class="section courses-sec" id="courses">
     <div class="wrap">
-      <div class="section-head">
+      <div class="head">
         <h2 data-i18n="courses_t"></h2>
         <p data-i18n="courses_p"></p>
       </div>
       <div class="courses">
-        <article class="course"><h3 data-i18n="c1_t"></h3><span class="level">A1–C1</span><p data-i18n="c1_d"></p></article>
-        <article class="course"><h3 data-i18n="c2_t"></h3><span class="level">A2–C1</span><p data-i18n="c2_d"></p></article>
-        <article class="course"><h3 data-i18n="c3_t"></h3><span class="level">IELTS</span><p data-i18n="c3_d"></p></article>
-        <article class="course"><h3 data-i18n="c4_t"></h3><span class="level">A1–B2</span><p data-i18n="c4_d"></p></article>
-        <article class="course"><h3 data-i18n="c5_t"></h3><span class="level" data-i18n="c5_l"></span><p data-i18n="c5_d"></p></article>
-        <article class="course"><h3 data-i18n="c6_t"></h3><span class="level" data-i18n="c6_l"></span><p data-i18n="c6_d"></p></article>
+        <article class="course"><div class="course-top"><h3 data-i18n="c1_t"></h3><span class="level">A1–C1</span></div><p data-i18n="c1_d"></p></article>
+        <article class="course"><div class="course-top"><h3 data-i18n="c2_t"></h3><span class="level">A2–C1</span></div><p data-i18n="c2_d"></p></article>
+        <article class="course"><div class="course-top"><h3 data-i18n="c3_t"></h3><span class="level">IELTS</span></div><p data-i18n="c3_d"></p></article>
+        <article class="course"><div class="course-top"><h3 data-i18n="c4_t"></h3><span class="level">A1–B2</span></div><p data-i18n="c4_d"></p></article>
+        <article class="course"><div class="course-top"><h3 data-i18n="c5_t"></h3><span class="level th" data-i18n="c5_l"></span></div><p data-i18n="c5_d"></p></article>
+        <article class="course"><div class="course-top"><h3 data-i18n="c6_t"></h3><span class="level th" data-i18n="c6_l"></span></div><p data-i18n="c6_d"></p></article>
       </div>
 
-      <div style="margin-top:72px">
-        <h3 data-i18n="levels_t"></h3>
-        <p style="color:var(--ink-soft);margin-top:8px;max-width:40em" data-i18n="levels_p"></p>
-        <div class="lvl-bar" style="margin-top:24px" aria-hidden="true"></div>
+      <div class="levels-wrap">
+        <div>
+          <h3 data-i18n="levels_t"></h3>
+          <p data-i18n="levels_p"></p>
+        </div>
         <div class="levels">
-          <div class="lvl"><b>A1</b><span data-i18n="l1"></span></div>
-          <div class="lvl"><b>A2</b><span data-i18n="l2"></span></div>
-          <div class="lvl"><b>B1</b><span data-i18n="l3"></span></div>
-          <div class="lvl"><b>B2</b><span data-i18n="l4"></span></div>
-          <div class="lvl"><b>C1</b><span data-i18n="l5"></span></div>
+          <div class="lvl"><i></i><b>A1</b><span data-i18n="l1"></span></div>
+          <div class="lvl"><i></i><b>A2</b><span data-i18n="l2"></span></div>
+          <div class="lvl"><i></i><b>B1</b><span data-i18n="l3"></span></div>
+          <div class="lvl"><i></i><b>B2</b><span data-i18n="l4"></span></div>
+          <div class="lvl"><i></i><b>C1</b><span data-i18n="l5"></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Four skills -->
-  <section class="section section--sheet">
+  <section class="section">
     <div class="wrap">
-      <div class="section-head">
+      <div class="head">
         <h2 data-i18n="skills_t"></h2>
         <p data-i18n="skills_p"></p>
       </div>
       <div class="skills">
         <div class="skill">
-          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
           <h3 data-i18n="k1_t"></h3><p data-i18n="k1_d"></p>
         </div>
         <div class="skill">
-          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="3"/></svg></div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4v-4H4z"/></svg>
           <h3 data-i18n="k2_t"></h3><p data-i18n="k2_d"></p>
         </div>
         <div class="skill">
-          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0zM21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0z"/></svg></div>
+          <svg width="34" height="34" viewBox="0 0 22 14" aria-hidden="true"><use href="#book"/></svg>
           <h3 data-i18n="k3_t"></h3><p data-i18n="k3_d"></p>
         </div>
         <div class="skill">
-          <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg></div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg>
           <h3 data-i18n="k4_t"></h3><p data-i18n="k4_d"></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Tutor -->
-  <section class="section tutor" id="tutor">
+  <section class="section tutor courses-sec" id="tutor">
     <div class="wrap">
-      <div class="tutor-photo"><img src="images/tutor.jpg" alt="Your tutor at laLingual Academy" loading="lazy" /></div>
+      <div class="tutor-photo"><img src="images/tutor.jpg" alt="Your tutor at lalingual Academy" loading="lazy" /></div>
       <div>
         <h2 data-i18n="tutor_t"></h2>
         <p class="lede todo" data-i18n="tutor_p"></p>
         <ul class="creds">
-          <li class="todo" data-i18n="cred1"></li>
-          <li class="todo" data-i18n="cred2"></li>
-          <li class="todo" data-i18n="cred3"></li>
+          <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span class="todo" data-i18n="cred1"></span></li>
+          <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span class="todo" data-i18n="cred2"></span></li>
+          <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span class="todo" data-i18n="cred3"></span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
   <section class="section contact" id="contact">
     <div class="wrap">
       <div>
+        <img class="contact-logo" src="images/logo-white.png" alt="" width="165" height="46" />
         <h2 data-i18n="contact_t"></h2>
         <p class="lede" data-i18n="contact_p"></p>
       </div>
       <div class="contact-box">
-        <!-- TODO: replace LINE_ID with the real LINE ID, e.g. https://line.me/R/ti/p/@lalingual -->
+        <h3 data-i18n="box_t"></h3>
+        <!-- TODO: replace LINE_ID with the real LINE ID -->
         <a class="btn btn--line" href="https://line.me/R/ti/p/@LINE_ID" target="_blank" rel="noopener" data-i18n="btn_line"></a>
-        <p data-i18n="contact_note"></p>
+        <p class="small" data-i18n="contact_note"></p>
         <ul>
           <li><span data-i18n="email_l"></span> <a href="mailto:info@lalingualacademy.com">info@lalingualacademy.com</a></li>
-          <li class="todo"><span>LINE:</span> @LINE_ID</li>
+          <li><span class="todo">LINE: @LINE_ID</span></li>
         </ul>
       </div>
     </div>
@@ -359,13 +383,13 @@
 
 <footer class="footer">
   <div class="wrap">
-    <img src="images/logo.png" alt="laLingual Academy" width="97" height="34" />
+    <img src="images/logo.png" alt="lalingual Academy" width="122" height="34" />
     <nav aria-label="Footer">
       <a href="#courses" data-i18n="nav_courses"></a>
       <a href="#tutor" data-i18n="nav_tutor"></a>
       <a href="#contact" data-i18n="nav_contact"></a>
     </nav>
-    <span>© <span id="year"></span> laLingual Academy</span>
+    <span>© <span id="year"></span> lalingual Academy</span>
   </div>
 </footer>
 
@@ -373,80 +397,82 @@
 const i18n = {
   en: {
     nav_how: "How it works", nav_courses: "Courses", nav_tutor: "Your tutor", nav_contact: "Contact",
-    cta_trial: "Book a free trial lesson", btn_courses: "See courses",
+    cta_trial: "Book a free trial", btn_courses: "See courses",
     hero_t: "English lessons<br>built around you,<br>at any age",
     hero_p: "Private and small-group lessons, online or in person. Every lesson ends with practice and clear feedback, so you always know what to work on next.",
-    fact1: "Online or in person", fact2: "Children, teens and adults", fact3: "Levels A1 to C1 and IELTS",
     sheet_title: "Homework: correct the sentences",
-    sheet_note: "Great work! Remember: he/she/it → doesn't",
+    sheet_note: "Great work! he/she/it → doesn't",
+    fact1: "Online or in person", fact2: "Children, teens and adults", fact3: "Levels A1 to C1 and IELTS",
     how_t: "How lessons work",
     how_p: "From your first trial lesson, you get a plan that fits your level and your goal.",
     s1_t: "Free trial lesson", s1_d: "Meet your tutor, try a real lesson and talk about what you want to achieve.",
     s2_t: "Level check", s2_d: "A short placement test shows where you are on the A1–C1 scale.",
-    s3_t: "Your learning plan", s3_d: "Lessons, homework and practice set around your goal, whether that's school, work, travel or IELTS.",
-    s4_t: "Regular progress reviews", s4_d: "You (or your parents) see what has improved and what comes next.",
+    s3_t: "Your learning plan", s3_d: "Lessons, homework and practice set around your goal: school, work, travel or IELTS.",
+    s4_t: "Progress reviews", s4_d: "You (or your parents) see what has improved and what comes next.",
     courses_t: "Courses",
     courses_p: "Every course can be taken one-to-one or in a small group, online or in person.",
-    c1_t: "General English by level", c1_d: "Step-by-step lessons from beginner to advanced, covering grammar, vocabulary and the four skills.",
+    c1_t: "General English", c1_d: "Step-by-step lessons from beginner to advanced, covering grammar, vocabulary and all four skills.",
     c2_t: "Speaking confidence", c2_d: "Lots of real conversation practice so you can speak clearly and naturally in everyday situations.",
     c3_t: "IELTS preparation", c3_d: "Strategies for each part of the test, timed practice papers and feedback on your writing and speaking.",
     c4_t: "Vocabulary and grammar", c4_d: "Build the words and structures you need, and learn to use them correctly.",
     c5_t: "English for kids", c5_l: "Ages 6–12", c5_d: "Fun, structured lessons that build a strong foundation and support school English.",
-    c6_t: "Custom courses", c6_l: "Any level", c6_d: "Lessons designed for a specific goal, such as a school exam, a job interview or English for work.",
+    c6_t: "Custom courses", c6_l: "Any level", c6_d: "Lessons designed for one goal, such as a school exam, a job interview or English for work.",
     levels_t: "Where are you on the scale?",
-    levels_p: "We use the CEFR scale, the international standard for language levels, so you can track your progress clearly.",
+    levels_p: "We use CEFR, the international standard for language levels, so your progress is easy to see.",
     l1: "Beginner", l2: "Elementary", l3: "Intermediate", l4: "Upper intermediate", l5: "Advanced",
     skills_t: "Every lesson builds all four skills",
-    skills_p: "The four circles in our logo stand for the skills you need to really use English.",
+    skills_p: "Listening, speaking, reading and writing, practised together the way you'll really use English.",
     k1_t: "Listening", k1_d: "Understand natural speech at real speed, from conversations to recordings.",
-    k2_t: "Speaking", k2_d: "Answer, explain and discuss with correct pronunciation and confidence.",
+    k2_t: "Speaking", k2_d: "Answer, explain and discuss with clear pronunciation and confidence.",
     k3_t: "Reading", k3_d: "Read faster and understand more, from short texts to exam passages.",
     k4_t: "Writing", k4_d: "Write clear sentences, emails and essays, with corrections on every piece.",
     tutor_t: "Meet your tutor",
     tutor_p: "[Tutor name] teaches English to students of all ages. Add a short introduction here: teaching background, style and why students enjoy the lessons.",
     cred1: "[Degree or teaching qualification]", cred2: "[Years of teaching experience]", cred3: "[IELTS score or other certificate]",
     contact_t: "Start with a free trial lesson",
-    contact_p: "Send us a message with your level, your goal and the times that suit you. We'll reply with a time for your trial lesson.",
+    contact_p: "Tell us your level, your goal and the times that suit you. We'll reply with a time for your trial lesson.",
+    box_t: "Book your free trial",
     btn_line: "Message us on LINE",
-    contact_note: "Usually replies within one day.",
+    contact_note: "We usually reply within one day.",
     email_l: "Email:"
   },
   th: {
     nav_how: "เรียนอย่างไร", nav_courses: "คอร์สเรียน", nav_tutor: "ผู้สอน", nav_contact: "ติดต่อ",
     cta_trial: "จองทดลองเรียนฟรี", btn_courses: "ดูคอร์สเรียน",
-    hero_t: "เรียนภาษาอังกฤษ<br>ในแบบที่เหมาะกับคุณ<br>ทุกวัย ทุกระดับ",
-    hero_p: "เรียนตัวต่อตัวหรือกลุ่มเล็ก ทั้งออนไลน์และตัวต่อตัว ทุกบทเรียนจบด้วยการฝึกและคำแนะนำที่ชัดเจน คุณจะรู้เสมอว่าต้องพัฒนาอะไรต่อ",
-    fact1: "ออนไลน์หรือเรียนตัวต่อตัว", fact2: "เด็ก วัยรุ่น และผู้ใหญ่", fact3: "ระดับ A1 ถึง C1 และ IELTS",
+    hero_t: "เรียนภาษาอังกฤษ<br>ในแบบของคุณ<br>ทุกวัย ทุกระดับ",
+    hero_p: "เรียนตัวต่อตัวหรือกลุ่มเล็ก ทั้งออนไลน์และที่สถานที่ ทุกบทเรียนจบด้วยการฝึกและคำแนะนำที่ชัดเจน คุณจะรู้เสมอว่าต้องพัฒนาอะไรต่อ",
     sheet_title: "การบ้าน: แก้ประโยคให้ถูกต้อง",
-    sheet_note: "เก่งมาก! จำไว้นะ he/she/it ใช้ doesn't",
+    sheet_note: "เก่งมาก! he/she/it ใช้ doesn't นะ",
+    fact1: "เรียนออนไลน์หรือที่สถานที่", fact2: "เด็ก วัยรุ่น และผู้ใหญ่", fact3: "ระดับ A1 ถึง C1 และ IELTS",
     how_t: "เรียนอย่างไร",
     how_p: "ตั้งแต่คาบทดลองเรียน คุณจะได้แผนการเรียนที่เหมาะกับระดับและเป้าหมายของคุณ",
     s1_t: "ทดลองเรียนฟรี", s1_d: "พบผู้สอน ลองเรียนจริง และคุยกันว่าคุณอยากไปถึงเป้าหมายไหน",
     s2_t: "วัดระดับ", s2_d: "แบบทดสอบสั้นๆ บอกว่าคุณอยู่ระดับไหนบนสเกล A1–C1",
-    s3_t: "แผนการเรียนของคุณ", s3_d: "บทเรียน การบ้าน และแบบฝึกหัดที่ตรงกับเป้าหมาย ไม่ว่าจะเป็นการเรียน งาน การเดินทาง หรือ IELTS",
-    s4_t: "ติดตามพัฒนาการสม่ำเสมอ", s4_d: "ผู้เรียน (หรือผู้ปกครอง) เห็นว่าพัฒนาอะไรไปแล้ว และขั้นต่อไปคืออะไร",
+    s3_t: "แผนการเรียนของคุณ", s3_d: "บทเรียน การบ้าน และแบบฝึกหัดตามเป้าหมาย ทั้งการเรียน งาน การเดินทาง หรือ IELTS",
+    s4_t: "ติดตามพัฒนาการ", s4_d: "ผู้เรียน (หรือผู้ปกครอง) เห็นว่าพัฒนาอะไรไปแล้ว และขั้นต่อไปคืออะไร",
     courses_t: "คอร์สเรียน",
-    courses_p: "ทุกคอร์สเรียนได้ทั้งแบบตัวต่อตัวหรือกลุ่มเล็ก ออนไลน์หรือเรียนที่สถานที่",
-    c1_t: "ภาษาอังกฤษทั่วไปตามระดับ", c1_d: "เรียนทีละขั้นตั้งแต่เริ่มต้นจนถึงขั้นสูง ครบทั้งไวยากรณ์ คำศัพท์ และ 4 ทักษะ",
+    courses_p: "ทุกคอร์สเรียนได้ทั้งแบบตัวต่อตัวหรือกลุ่มเล็ก ออนไลน์หรือที่สถานที่",
+    c1_t: "ภาษาอังกฤษทั่วไป", c1_d: "เรียนทีละขั้นตั้งแต่เริ่มต้นจนถึงขั้นสูง ครบทั้งไวยากรณ์ คำศัพท์ และ 4 ทักษะ",
     c2_t: "พูดอย่างมั่นใจ", c2_d: "ฝึกสนทนาจริงเยอะๆ เพื่อพูดได้ชัดเจนและเป็นธรรมชาติในชีวิตประจำวัน",
     c3_t: "เตรียมสอบ IELTS", c3_d: "เทคนิคสำหรับทุกพาร์ทของข้อสอบ ฝึกทำข้อสอบจับเวลา และรับคำแนะนำด้าน Writing และ Speaking",
     c4_t: "คำศัพท์และไวยากรณ์", c4_d: "สร้างคลังคำศัพท์และโครงสร้างที่จำเป็น และใช้ให้ถูกต้อง",
     c5_t: "ภาษาอังกฤษสำหรับเด็ก", c5_l: "อายุ 6–12 ปี", c5_d: "บทเรียนสนุกและมีโครงสร้าง ปูพื้นฐานให้แน่นและช่วยเรื่องภาษาอังกฤษในโรงเรียน",
     c6_t: "คอร์สเฉพาะบุคคล", c6_l: "ทุกระดับ", c6_d: "ออกแบบบทเรียนตามเป้าหมายเฉพาะ เช่น สอบเข้า สัมภาษณ์งาน หรือภาษาอังกฤษเพื่อการทำงาน",
     levels_t: "คุณอยู่ระดับไหน?",
-    levels_p: "เราใช้สเกล CEFR ซึ่งเป็นมาตรฐานสากลในการวัดระดับภาษา เพื่อให้เห็นพัฒนาการได้ชัดเจน",
+    levels_p: "เราใช้ CEFR มาตรฐานสากลในการวัดระดับภาษา เพื่อให้เห็นพัฒนาการได้ชัดเจน",
     l1: "เริ่มต้น", l2: "พื้นฐาน", l3: "กลาง", l4: "กลางค่อนสูง", l5: "สูง",
     skills_t: "ทุกบทเรียนพัฒนาครบ 4 ทักษะ",
-    skills_p: "วงกลมสี่วงในโลโก้ของเรา คือทักษะที่คุณต้องใช้เพื่อใช้ภาษาอังกฤษได้จริง",
+    skills_p: "ฟัง พูด อ่าน เขียน ฝึกไปพร้อมกัน แบบที่คุณจะได้ใช้ภาษาอังกฤษจริง",
     k1_t: "การฟัง", k1_d: "เข้าใจการพูดที่ความเร็วจริง ตั้งแต่บทสนทนาไปจนถึงไฟล์เสียง",
-    k2_t: "การพูด", k2_d: "ตอบ อธิบาย และแสดงความคิดเห็นด้วยการออกเสียงที่ถูกต้องและมั่นใจ",
+    k2_t: "การพูด", k2_d: "ตอบ อธิบาย และแสดงความคิดเห็นด้วยการออกเสียงที่ชัดเจนและมั่นใจ",
     k3_t: "การอ่าน", k3_d: "อ่านได้เร็วขึ้นและเข้าใจมากขึ้น ตั้งแต่ข้อความสั้นจนถึงบทความในข้อสอบ",
     k4_t: "การเขียน", k4_d: "เขียนประโยค อีเมล และเรียงความได้ชัดเจน พร้อมการตรวจแก้ทุกชิ้นงาน",
     tutor_t: "รู้จักผู้สอน",
     tutor_p: "[ชื่อผู้สอน] สอนภาษาอังกฤษให้ผู้เรียนทุกวัย ใส่แนะนำตัวสั้นๆ ตรงนี้: ประสบการณ์การสอน สไตล์การสอน และทำไมนักเรียนชอบเรียนด้วย",
     cred1: "[วุฒิการศึกษาหรือใบรับรองการสอน]", cred2: "[ประสบการณ์สอนกี่ปี]", cred3: "[คะแนน IELTS หรือใบรับรองอื่น]",
     contact_t: "เริ่มต้นด้วยการทดลองเรียนฟรี",
-    contact_p: "ส่งข้อความบอกระดับ เป้าหมาย และเวลาที่สะดวก แล้วเราจะตอบกลับพร้อมนัดเวลาทดลองเรียน",
+    contact_p: "บอกระดับ เป้าหมาย และเวลาที่สะดวก แล้วเราจะตอบกลับพร้อมนัดเวลาทดลองเรียน",
+    box_t: "จองทดลองเรียนฟรี",
     btn_line: "ทักแชททาง LINE",
     contact_note: "ปกติตอบกลับภายใน 1 วัน",
     email_l: "อีเมล:"
