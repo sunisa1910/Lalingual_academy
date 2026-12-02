@@ -93,21 +93,14 @@
   .hero-photo::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 100%; background: var(--pink); z-index: 1; }
   .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
 
-  /* Homework card: corrections in the logo's pink italic */
-  .marked { position: absolute; left: 0; bottom: -40px; width: min(360px, 88%); background: #fff; border-radius: 4px; padding: 22px 24px 20px; box-shadow: 0 20px 40px -18px rgba(21,33,69,.45); z-index: 2; }
-  .marked-title { font-size: .9rem; font-weight: 600; color: var(--muted); }
-  .marked-line { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.12rem; line-height: 1.4; margin-top: 18px; color: var(--navy); }
-  .marked-line .wrong { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 2.5px; color: var(--muted); }
-  .marked-line .fix { font-style: italic; font-weight: 800; color: var(--pink); margin-left: 6px; }
-  .marked-note { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); font-family: var(--serif); font-style: italic; font-weight: 800; color: var(--pink); font-size: 1rem; }
-  :lang(th) .marked-note { font-style: normal; font-weight: 600; }
+  /* Checklist card */
+  .checklist { position: absolute; left: -24px; bottom: -150px; width: min(430px, 92%); background: #fff; border-radius: 4px; padding: 28px 30px 26px; box-shadow: 0 24px 48px -20px rgba(21,33,69,.45); border-top: 6px solid var(--pink); z-index: 2; }
+  .checklist-title { font-family: var(--serif); font-weight: 800; font-size: 1.45rem; line-height: 1.25; }
+  .checklist ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+  .checklist li { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 1.12rem; line-height: 1.35; }
+  .tick { width: 28px; height: 28px; flex: none; fill: var(--pink); }
 
-  /* Facts band */
-  .band { background: var(--navy); color: #fff; }
-  .band ul { list-style: none; margin: 0 auto; padding: 66px 24px 34px; max-width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .band li { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 1.05rem; }
-  .band .book { width: 28px; height: 18px; }
-
+  .how { padding-top: 250px; }
   /* Steps (a real sequence) */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; counter-reset: s; }
   .steps li { counter-increment: s; }
@@ -184,7 +177,6 @@
     .steps, .skills { grid-template-columns: 1fr 1fr; }
     .skill:nth-child(3) { padding-left: 0; border-left: 0; }
     .courses { grid-template-columns: 1fr; }
-    .band ul { grid-template-columns: 1fr; gap: 12px; }
     .section { padding: 80px 0; }
     .tutor-photo { max-width: 400px; }
   }
@@ -196,7 +188,9 @@
     .hero-actions .btn { width: 100%; }
     .hero-visual { min-height: 440px; margin: 0 -24px; }
     .hero-photo { inset: 0 0 0 24px; }
-    .marked { left: 12px; bottom: -32px; width: calc(100% - 36px); }
+    .checklist { left: 12px; bottom: -120px; width: calc(100% - 36px); padding: 22px 22px 20px; }
+    .checklist li { font-size: 1.02rem; }
+    .how { padding-top: 168px; }
     .steps, .skills { grid-template-columns: 1fr; }
     .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
     .course { padding: 26px 22px; }
@@ -254,25 +248,23 @@
       </div>
       <div class="hero-visual">
         <div class="hero-photo"><img src="images/tutor.jpg" alt="" /></div>
-        <figure class="marked" style="margin:0">
-          <figcaption class="marked-title" data-i18n="sheet_title"></figcaption>
-          <p class="marked-line">She <span class="wrong">don't</span><span class="fix">doesn't</span> like coffee.</p>
-          <p class="marked-line">I've lived here <span class="wrong">since</span><span class="fix">for</span> two years.</p>
-          <p class="marked-note" data-i18n="sheet_note"></p>
-        </figure>
+        <div class="checklist">
+          <p class="checklist-title" data-i18n="chk_t"></p>
+          <ul>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chk1"></span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chk2"></span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chk3"></span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chk4"></span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chk5"></span></li>
+            <li><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="chk6"></span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="band">
-    <ul>
-      <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span data-i18n="fact1"></span></li>
-      <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span data-i18n="fact2"></span></li>
-      <li><svg class="book" aria-hidden="true"><use href="#book"/></svg><span data-i18n="fact3"></span></li>
-    </ul>
-  </div>
 
-  <section class="section" id="how">
+  <section class="section how" id="how">
     <div class="wrap">
       <div class="head">
         <h2 data-i18n="how_t"></h2>
@@ -400,9 +392,8 @@ const i18n = {
     cta_trial: "Book a free trial", btn_courses: "See courses",
     hero_t: "English lessons<br>built around you,<br>at any age",
     hero_p: "Private and small-group lessons, online or in person. Every lesson ends with practice and clear feedback, so you always know what to work on next.",
-    sheet_title: "Homework: correct the sentences",
-    sheet_note: "Great work! he/she/it → doesn't",
-    fact1: "Online or in person", fact2: "Children, teens and adults", fact3: "Levels A1 to C1 and IELTS",
+    chk_t: "What you get",
+    chk1: "Every level, A1 to C1", chk2: "Children, teens and adults", chk3: "IELTS and exam preparation", chk4: "Online or in person", chk5: "Homework checked with feedback", chk6: "Free trial lesson",
     how_t: "How lessons work",
     how_p: "From your first trial lesson, you get a plan that fits your level and your goal.",
     s1_t: "Free trial lesson", s1_d: "Meet your tutor, try a real lesson and talk about what you want to achieve.",
@@ -441,9 +432,8 @@ const i18n = {
     cta_trial: "จองทดลองเรียนฟรี", btn_courses: "ดูคอร์สเรียน",
     hero_t: "เรียนภาษาอังกฤษ<br>ในแบบของคุณ<br>ทุกวัย ทุกระดับ",
     hero_p: "เรียนตัวต่อตัวหรือกลุ่มเล็ก ทั้งออนไลน์และที่สถานที่ ทุกบทเรียนจบด้วยการฝึกและคำแนะนำที่ชัดเจน คุณจะรู้เสมอว่าต้องพัฒนาอะไรต่อ",
-    sheet_title: "การบ้าน: แก้ประโยคให้ถูกต้อง",
-    sheet_note: "เก่งมาก! he/she/it ใช้ doesn't นะ",
-    fact1: "เรียนออนไลน์หรือที่สถานที่", fact2: "เด็ก วัยรุ่น และผู้ใหญ่", fact3: "ระดับ A1 ถึง C1 และ IELTS",
+    chk_t: "เรียนกับเรา คุณจะได้",
+    chk1: "สอนทุกระดับ A1 ถึง C1", chk2: "เด็ก วัยรุ่น และผู้ใหญ่", chk3: "เตรียมสอบ IELTS และสอบเข้า", chk4: "เรียนออนไลน์หรือที่สถานที่", chk5: "ตรวจการบ้านพร้อมคำแนะนำ", chk6: "ทดลองเรียนฟรี",
     how_t: "เรียนอย่างไร",
     how_p: "ตั้งแต่คาบทดลองเรียน คุณจะได้แผนการเรียนที่เหมาะกับระดับและเป้าหมายของคุณ",
     s1_t: "ทดลองเรียนฟรี", s1_d: "พบผู้สอน ลองเรียนจริง และคุยกันว่าคุณอยากไปถึงเป้าหมายไหน",
