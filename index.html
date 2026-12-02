@@ -83,18 +83,18 @@
   .mobile-nav.open { display: block; }
 
   /* Hero */
-  .hero { padding: 72px 0 0; }
+  .hero { padding: 72px 0 0; position: relative; z-index: 2; }
   .hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: end; }
   .hero-copy { padding-bottom: 96px; }
   .hero .lede { margin-top: 26px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
-  .hero-visual { position: relative; align-self: stretch; min-height: 560px; }
+  .hero-visual { position: relative; align-self: stretch; min-height: 600px; }
   .hero-photo { position: absolute; inset: 0 0 0 48px; background: var(--blush); overflow: hidden; border-radius: 4px 4px 0 0; }
   .hero-photo::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 100%; background: var(--pink); z-index: 1; }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 20%; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
 
   /* Homework card: corrections in the logo's pink italic */
-  .marked { position: absolute; left: 0; bottom: 48px; width: min(380px, 92%); background: #fff; border-radius: 4px; padding: 22px 24px 20px; box-shadow: 0 20px 40px -18px rgba(21,33,69,.45); z-index: 2; }
+  .marked { position: absolute; left: 0; bottom: -40px; width: min(360px, 88%); background: #fff; border-radius: 4px; padding: 22px 24px 20px; box-shadow: 0 20px 40px -18px rgba(21,33,69,.45); z-index: 2; }
   .marked-title { font-size: .9rem; font-weight: 600; color: var(--muted); }
   .marked-line { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.12rem; line-height: 1.4; margin-top: 18px; color: var(--navy); }
   .marked-line .wrong { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 2.5px; color: var(--muted); }
@@ -104,7 +104,7 @@
 
   /* Facts band */
   .band { background: var(--navy); color: #fff; }
-  .band ul { list-style: none; margin: 0 auto; padding: 30px 24px; max-width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .band ul { list-style: none; margin: 0 auto; padding: 66px 24px 34px; max-width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .band li { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 1.05rem; }
   .band .book { width: 28px; height: 18px; }
 
@@ -149,7 +149,7 @@
   /* Tutor */
   .tutor .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
   .tutor-photo { position: relative; }
-  .tutor-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 4px; position: relative; z-index: 1; }
+  .tutor-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0%; border-radius: 4px; position: relative; z-index: 1; }
   .tutor-photo::after { content: ""; position: absolute; inset: 24px -24px -24px 24px; background: var(--pink); border-radius: 4px; }
   .tutor .lede { margin-top: 20px; }
   .creds { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -196,7 +196,7 @@
     .hero-actions .btn { width: 100%; }
     .hero-visual { min-height: 440px; margin: 0 -24px; }
     .hero-photo { inset: 0 0 0 24px; }
-    .marked { left: 12px; bottom: 24px; width: calc(100% - 36px); }
+    .marked { left: 12px; bottom: -32px; width: calc(100% - 36px); }
     .steps, .skills { grid-template-columns: 1fr; }
     .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
     .course { padding: 26px 22px; }
