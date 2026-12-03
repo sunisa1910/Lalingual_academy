@@ -83,7 +83,11 @@
   .mobile-nav.open { display: block; }
 
   /* Hero */
-  .hero { padding: 72px 0 0; position: relative; z-index: 2; }
+  .hero { padding: 72px 0 0; position: relative; z-index: 2; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; left: 0; width: 64%; bottom: 0; height: 72%; background: url(images/sydney-bg.jpg) 100% 60% / cover no-repeat; opacity: .38; z-index: -1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 25%, #000 85%, transparent 100%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 25%, #000 85%, transparent 100%); mask-composite: intersect; }
+  @media (max-width: 1000px) { .hero::before { width: 100%; height: 40%; top: 220px; bottom: auto; background-position: 85% 60%; opacity: .3; } }
   .hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: end; }
   .hero-copy { padding-bottom: 96px; }
   .hero .lede { margin-top: 26px; }
