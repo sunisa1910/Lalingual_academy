@@ -1,0 +1,10 @@
+{
+  "name": "@lalingual/lesson-prep",
+  "version": "0.1.0",
+  "description": "Framework-agnostic English lesson planning core: CEFR levels, lesson frameworks, activity bank, plan builder, checks and export.",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "sideEffects": false,
+  "license": "UNLICENSED"
+}

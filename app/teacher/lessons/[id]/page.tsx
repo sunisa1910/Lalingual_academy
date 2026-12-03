@@ -34,6 +34,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
       <div className="page-head">
         <div><h1>{lesson.title}</h1><p><span className={`badge b-${lesson.status}`}>{STATUS_LABEL[lesson.status]}</span></p></div>
         <div className="row">
+          <Link className="btn btn-line" href={`/teacher/lessons/${id}/plan`}>วางแผนการสอน</Link>
           <Link className="btn btn-pink" href={`/classroom/${id}`}>เปิดห้องเรียนออนไลน์</Link>
           <ActionButton className="btn btn-danger btn-sm" confirmText="ลบบทเรียนนี้และไฟล์ทั้งหมด?" action={deleteLesson.bind(null, id, lesson.course_id)}>ลบบทเรียน</ActionButton>
         </div>

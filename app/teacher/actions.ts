@@ -181,3 +181,10 @@ export async function setRole(id: string, role: string) {
   ok((await supabase.from("profiles").update({ role }).eq("id", id)).error);
   revalidatePath("/teacher/team");
 }
+
+// ---------- lesson plans (lesson-prep module) ----------
+export async function saveLessonPlan(lessonId: string, markdown: string) {
+  const { supabase } = await requireProfile("teacher");
+  ok((await supabase.from("lesson_notes").upsert({ lesson_id: lessonId, notes: markdown })).error);
+  revalidatePath(`/teacher/lessons/${lessonId}`);
+}
