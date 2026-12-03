@@ -8,7 +8,7 @@ const STATUS: Record<string, string> = { pending: "รออนุมัติ",
 export default async function People() {
   const { supabase } = await requireProfile("teacher");
   const [{ data: people }, { data: links }] = await Promise.all([
-    supabase.from("profiles").select("id, full_name, email, role, status").neq("role", "teacher").order("created_at", { ascending: false }),
+    supabase.from("profiles").select("id, full_name, email, role, status").in("role", ["student", "parent"]).order("created_at", { ascending: false }),
     supabase.from("parent_links").select("parent_id, student_id"),
   ]);
   const all = (people ?? []) as P[];

@@ -14,7 +14,7 @@ export default async function Classroom({ params }: { params: Promise<{ id: stri
   const { data: lesson } = await supabase.from("lessons").select("id, title, room_name, course_id").eq("id", id).single();
   if (!lesson) notFound();
 
-  const isTeacher = profile.role === "teacher";
+  const isTeacher = profile.role === "teacher" || profile.role === "manager";
   const back = isTeacher ? `/teacher/lessons/${id}` : `/student/lessons/${id}`;
 
   let src: string | null = null;

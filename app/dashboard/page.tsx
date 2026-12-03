@@ -10,7 +10,7 @@ export default async function Dashboard() {
   if (!uid) redirect("/login");
 
   const { data: profile } = await supabase.from("profiles").select("role, status, full_name").eq("id", uid).single();
-  if (profile?.status === "approved") redirect(`/${profile.role}`);
+  if (profile?.status === "approved") redirect(profile.role === "manager" ? "/teacher" : `/${profile.role}`);
 
   return (
     <div className="auth">

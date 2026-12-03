@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export type Role = "teacher" | "student" | "parent";
+export type Role = "manager" | "teacher" | "student" | "parent";
 export type Profile = {
   id: string;
   full_name: string;
@@ -25,9 +25,11 @@ export async function requireProfile(role?: Role) {
 
   if (!profile) redirect("/login");
   if (profile.status !== "approved") redirect("/dashboard");
-  if (role && profile.role !== role) redirect("/dashboard");
+  const ok = !role || profile.role === role || (role === "teacher" && profile.role === "manager");
+  if (!ok) redirect("/dashboard");
   return { supabase, profile };
 }
 
-export const homeFor = (role: Role) => `/${role}`;
+export const homeFor = (role: Role) => (role === "manager" ? "/teacher" : `/${role}`);
+export const isStaff = (role: Role) => role === "teacher" || role === "manager";
 

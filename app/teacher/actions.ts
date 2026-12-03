@@ -172,3 +172,12 @@ export async function savePaymentSettings(f: FormData) {
   }).eq("id", true)).error);
   revalidatePath("/teacher/settings");
 }
+
+// ---------- roles (manager only) ----------
+export async function setRole(id: string, role: string) {
+  const { supabase, profile } = await requireProfile("teacher");
+  if (profile.role !== "manager") throw new Error("Managers only");
+  if (!["manager", "teacher", "student", "parent"].includes(role)) throw new Error("Bad role");
+  ok((await supabase.from("profiles").update({ role }).eq("id", id)).error);
+  revalidatePath("/teacher/team");
+}
