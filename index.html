@@ -108,7 +108,7 @@
   /* Steps (a real sequence) */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; counter-reset: s; }
   .steps li { counter-increment: s; }
-  .steps li::before { content: counter(s); display: block; font-family: "Fraunces", serif; font-style: italic; font-weight: 800; font-size: 4.2rem; line-height: 1; color: var(--pink); margin-bottom: 18px; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--pink); color: #fff !important; font-family: "Fraunces", serif; font-style: normal; font-weight: 800; font-variant-numeric: lining-nums; font-size: 2rem; line-height: 1; margin-bottom: 22px; }
   .steps h3 { padding-bottom: 12px; border-bottom: 2px solid var(--navy); margin-bottom: 14px; }
   .steps p { color: var(--muted); font-size: .98rem; }
 
@@ -119,7 +119,7 @@
   .course:nth-child(3) { border-top-color: var(--pink); }
   .course-top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
   .course h3 { font-size: 1.55rem; }
-  .level { flex: none; font-family: "Fraunces", serif; font-style: italic; font-weight: 800; color: var(--pink); font-size: 1.05rem; white-space: nowrap; }
+  .level { flex: none; font-family: "Fraunces", serif; font-style: normal; font-weight: 800; font-variant-numeric: lining-nums; color: var(--pink); font-size: 1.05rem; white-space: nowrap; }
   :lang(th) .level.th { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: .95rem; }
   .course p { margin-top: 12px; color: var(--muted); }
 
@@ -133,7 +133,7 @@
   .lvl:nth-child(3) i { height: 76px; background: #66729A; }
   .lvl:nth-child(4) i { height: 100px; background: var(--navy-2); }
   .lvl:nth-child(5) i { height: 124px; background: var(--navy); }
-  .lvl b { display: block; font-family: "Fraunces", serif; font-weight: 800; font-size: 1.5rem; margin-top: 10px; }
+  .lvl b { display: block; font-family: "Fraunces", serif; font-weight: 800; font-variant-numeric: lining-nums; font-size: 1.5rem; margin-top: 10px; }
   .lvl span { font-size: .9rem; color: var(--muted); line-height: 1.35; display: block; }
 
   /* Skills */
