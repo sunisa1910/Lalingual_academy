@@ -6,10 +6,12 @@ const NAV: Record<Profile["role"], { href: string; label: string }[]> = {
   teacher: [
     { href: "/teacher", label: "ภาพรวม" },
     { href: "/teacher/courses", label: "หลักสูตร" },
-    { href: "/teacher/people", label: "นักเรียนและผู้ปกครอง" },
+    { href: "/teacher/payments", label: "การชำระเงิน" },
+    { href: "/teacher/people", label: "สมาชิก" },
+    { href: "/teacher/settings", label: "ตั้งค่า" },
   ],
-  student: [{ href: "/student", label: "คอร์สของฉัน" }],
-  parent: [{ href: "/parent", label: "ความคืบหน้าของลูก" }],
+  student: [{ href: "/student", label: "คอร์สของฉัน" }, { href: "/courses", label: "คอร์สทั้งหมด" }],
+  parent: [{ href: "/parent", label: "ความคืบหน้าของลูก" }, { href: "/courses", label: "คอร์สทั้งหมด" }],
 };
 
 const ROLE: Record<Profile["role"], string> = { teacher: "ครู", student: "นักเรียน", parent: "ผู้ปกครอง" };

@@ -9,10 +9,20 @@ export default async function StudentHome() {
   const courses = await studentCourses(supabase, profile.id);
   const invites = courses.filter((c) => c.status === "invited");
   const active = courses.filter((c) => c.status === "active");
+  const { data: pendingPays } = await supabase.from("payments").select("id, courses(title)").eq("student_id", profile.id).eq("status", "pending");
 
   return (
     <>
-      <div className="page-head"><div><h1>สวัสดี {profile.full_name}</h1><p>เรียนต่อจากที่ค้างไว้ได้เลย</p></div></div>
+      <div className="page-head">
+        <div><h1>สวัสดี {profile.full_name}</h1><p>เรียนต่อจากที่ค้างไว้ได้เลย</p></div>
+        <Link className="btn btn-pink" href="/courses">ดูคอร์สทั้งหมด</Link>
+      </div>
+
+      {pendingPays?.map((p) => (
+        <p key={p.id} className="note" style={{ marginBottom: 14 }}>
+          รอครูยืนยันการชำระเงิน: <b>{(p.courses as unknown as { title: string } | null)?.title}</b>
+        </p>
+      ))}
 
       {invites.map((c) => (
         <section key={c.id} className="card" style={{ borderLeft: "5px solid var(--pink)", marginBottom: 18 }}>
@@ -28,7 +38,7 @@ export default async function StudentHome() {
       ))}
 
       <h2 style={{ margin: "8px 0 14px" }}>คอร์สของฉัน</h2>
-      {!active.length ? <p className="empty">ยังไม่มีคอร์ส เมื่อครูส่งคำเชิญ คอร์สจะขึ้นที่นี่</p> : (
+      {!active.length ? <p className="empty">ยังไม่มีคอร์ส <Link href="/courses">เลือกซื้อคอร์ส</Link> หรือรอคำเชิญจากครู</p> : (
         <div className="grid">
           {active.map((c) => {
             const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;

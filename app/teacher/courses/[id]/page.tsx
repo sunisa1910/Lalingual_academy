@@ -14,7 +14,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
   const { supabase } = await requireProfile("teacher");
 
   const [{ data: course }, { data: lessons }, { data: enrolled }, { data: students }] = await Promise.all([
-    supabase.from("courses").select("id, title, level, description").eq("id", id).single(),
+    supabase.from("courses").select("id, title, level, description, price_thb, is_published").eq("id", id).single(),
     supabase.from("lessons").select("id, title, status, visible_to_students, scheduled_at, position").eq("course_id", id).order("position"),
     supabase.from("enrollments").select("student_id, status, profiles(full_name, email)").eq("course_id", id),
     supabase.from("profiles").select("id, full_name, email").eq("role", "student").eq("status", "approved").order("full_name"),
@@ -32,7 +32,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
     <>
       <p className="crumb"><Link href="/teacher/courses">หลักสูตร</Link> / {course.title}</p>
       <div className="page-head">
-        <div><h1>{course.title}</h1><p>{course.level}</p></div>
+        <div><h1>{course.title}</h1><p>{course.level} · {course.is_published ? `เปิดขาย ฿${course.price_thb.toLocaleString("th-TH")}` : "ยังไม่เปิดขาย"}</p></div>
         <ActionButton className="btn btn-danger btn-sm" confirmText="ลบหลักสูตรนี้ พร้อมบทเรียนและไฟล์ทั้งหมด?" action={deleteCourse.bind(null, id)}>ลบหลักสูตร</ActionButton>
       </div>
 
@@ -76,7 +76,10 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
             <input type="hidden" name="id" value={id} />
             <label>ชื่อหลักสูตร<input name="title" defaultValue={course.title} required /></label>
             <label>ระดับ<input name="level" defaultValue={course.level} /></label>
-            <label>รายละเอียด (นักเรียนเห็น)<textarea name="description" defaultValue={course.description} /></label>
+            <label>รายละเอียด (แสดงในหน้าขายคอร์ส)<textarea name="description" defaultValue={course.description} /></label>
+            <label>ราคา (บาท) · ใส่ 0 = เรียนฟรี<input name="price_thb" type="number" min="0" step="1" defaultValue={course.price_thb} /></label>
+            <label className="check"><input type="checkbox" name="is_published" defaultChecked={course.is_published} /> เปิดขายในหน้าคอร์สออนไลน์</label>
+            {course.is_published && <p className="small"><a href={`/courses/${id}`} target="_blank">ดูหน้าขายคอร์ส ↗</a></p>}
             <button className="btn btn-navy" style={{ justifySelf: "start" }}>บันทึก</button>
           </form>
         </div>
@@ -113,7 +116,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
               </select>
             </label>
             <button className="btn btn-pink">ส่งคำเชิญ</button>
-            <p className="small muted">นักเรียนต้องสมัครและได้รับอนุมัติก่อน ถึงจะเลือกได้</p>
+            <p className="small muted">นักเรียนต้องสมัครสมาชิกก่อน ถึงจะเลือกได้ (ไม่ต้องจ่ายเงิน)</p>
           </form>
         </section>
       </div>

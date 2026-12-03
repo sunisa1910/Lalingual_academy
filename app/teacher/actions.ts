@@ -41,7 +41,11 @@ export async function updateCourse(f: FormData) {
   const { supabase } = await requireProfile("teacher");
   const id = str(f, "id");
   ok((await supabase.from("courses")
-    .update({ title: str(f, "title"), level: str(f, "level"), description: str(f, "description") })
+    .update({
+      title: str(f, "title"), level: str(f, "level"), description: str(f, "description"),
+      price_thb: Math.max(0, Math.round(Number(str(f, "price_thb")) || 0)),
+      is_published: f.get("is_published") === "on",
+    })
     .eq("id", id)).error);
   revalidatePath(`/teacher/courses/${id}`);
 }
@@ -138,4 +142,33 @@ export async function removeEnrollment(course_id: string, student_id: string) {
   const { supabase } = await requireProfile("teacher");
   ok((await supabase.from("enrollments").delete().match({ course_id, student_id })).error);
   revalidatePath(`/teacher/courses/${course_id}`);
+}
+
+// ---------- payments ----------
+export async function approvePayment(id: string) {
+  const { supabase } = await requireProfile("teacher");
+  const { data: p, error } = await supabase.from("payments").select("course_id, student_id").eq("id", id).single();
+  ok(error);
+  ok((await supabase.from("enrollments").upsert({ course_id: p!.course_id, student_id: p!.student_id, status: "active" })).error);
+  ok((await supabase.from("payments").update({ status: "approved", reviewed_at: new Date().toISOString() }).eq("id", id)).error);
+  revalidatePath("/teacher", "layout");
+}
+
+export async function rejectPayment(f: FormData) {
+  const { supabase } = await requireProfile("teacher");
+  ok((await supabase.from("payments")
+    .update({ status: "rejected", note: str(f, "note"), reviewed_at: new Date().toISOString() })
+    .eq("id", str(f, "id"))).error);
+  revalidatePath("/teacher", "layout");
+}
+
+export async function savePaymentSettings(f: FormData) {
+  const { supabase } = await requireProfile("teacher");
+  ok((await supabase.from("payment_settings").update({
+    promptpay_id: str(f, "promptpay_id").replace(/[^0-9]/g, ""),
+    account_name: str(f, "account_name"),
+    note: str(f, "note"),
+    updated_at: new Date().toISOString(),
+  }).eq("id", true)).error);
+  revalidatePath("/teacher/settings");
 }

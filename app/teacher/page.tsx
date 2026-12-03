@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import { STATUS_LABEL, fmtDate } from "@/lib/labels";
-import ActionButton from "@/components/ActionButton";
-import { setAccountStatus } from "./actions";
-
-const ROLE: Record<string, string> = { student: "นักเรียน", parent: "ผู้ปกครอง", teacher: "ครู" };
 
 export default async function TeacherHome() {
   const { supabase, profile } = await requireProfile("teacher");
   const [{ data: pending }, { data: courses }, { data: upcoming }] = await Promise.all([
-    supabase.from("profiles").select("id, full_name, email, role, created_at").eq("status", "pending").order("created_at"),
+    supabase.from("payments").select("id, amount_thb, courses(title), profiles(full_name, email)").eq("status", "pending").order("created_at"),
     supabase.from("courses").select("id, title, level, lessons(status), enrollments(status)").order("created_at", { ascending: false }),
     supabase.from("lessons").select("id, title, scheduled_at, status, courses(title)")
       .gte("scheduled_at", new Date().toISOString()).order("scheduled_at").limit(5),
@@ -55,23 +51,21 @@ export default async function TeacherHome() {
 
         <div>
           <section className="card">
-            <h2>รออนุมัติ {pending?.length ? `(${pending.length})` : ""}</h2>
-            {!pending?.length ? <p className="small muted">ไม่มีบัญชีรออนุมัติ</p> : (
+            <h2>สลิปรอตรวจ {pending?.length ? `(${pending.length})` : ""}</h2>
+            {!pending?.length ? <p className="small muted">ไม่มีสลิปรอตรวจ</p> : (
               <ul className="list">
-                {pending.map((p) => (
-                  <li key={p.id}>
-                    <div className="grow">
-                      <b>{p.full_name || p.email}</b> <span className="badge">{ROLE[p.role]}</span>
-                      <p className="small muted">{p.email}</p>
-                    </div>
-                    <div className="row">
-                      <ActionButton className="btn btn-navy btn-sm" action={setAccountStatus.bind(null, p.id, "approved")}>อนุมัติ</ActionButton>
-                      <ActionButton className="btn btn-danger btn-sm" confirmText="ปฏิเสธบัญชีนี้?" action={setAccountStatus.bind(null, p.id, "rejected")}>ปฏิเสธ</ActionButton>
-                    </div>
-                  </li>
-                ))}
+                {pending.map((p) => {
+                  const who = p.profiles as unknown as { full_name: string; email: string } | null;
+                  const c = p.courses as unknown as { title: string } | null;
+                  return (
+                    <li key={p.id}>
+                      <div className="grow"><b>{who?.full_name || who?.email}</b><p className="small muted">{c?.title} · ฿{p.amount_thb.toLocaleString("th-TH")}</p></div>
+                    </li>
+                  );
+                })}
               </ul>
             )}
+            <Link className="btn btn-navy btn-sm" href="/teacher/payments" style={{ marginTop: 10 }}>ไปตรวจสลิป</Link>
           </section>
 
           <section className="card">

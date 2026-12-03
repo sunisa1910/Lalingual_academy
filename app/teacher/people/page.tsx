@@ -3,7 +3,7 @@ import ActionButton from "@/components/ActionButton";
 import { setAccountStatus, linkParent, unlinkParent } from "../actions";
 
 type P = { id: string; full_name: string; email: string; role: string; status: string };
-const STATUS: Record<string, string> = { pending: "รออนุมัติ", approved: "อนุมัติแล้ว", rejected: "ปฏิเสธ" };
+const STATUS: Record<string, string> = { pending: "รออนุมัติ", approved: "ใช้งาน", rejected: "ระงับ" };
 
 export default async function People() {
   const { supabase } = await requireProfile("teacher");
@@ -31,15 +31,15 @@ export default async function People() {
         )}
       </div>
       <div className="row">
-        {p.status !== "approved" && <ActionButton className="btn btn-navy btn-sm" action={setAccountStatus.bind(null, p.id, "approved")}>อนุมัติ</ActionButton>}
-        {p.status !== "rejected" && <ActionButton className="btn btn-danger btn-sm" confirmText="ปิดการใช้งานบัญชีนี้?" action={setAccountStatus.bind(null, p.id, "rejected")}>{p.status === "approved" ? "ระงับ" : "ปฏิเสธ"}</ActionButton>}
+        {p.status !== "approved" && <ActionButton className="btn btn-navy btn-sm" action={setAccountStatus.bind(null, p.id, "approved")}>เปิดใช้งาน</ActionButton>}
+        {p.status !== "rejected" && <ActionButton className="btn btn-danger btn-sm" confirmText="ระงับบัญชีนี้?" action={setAccountStatus.bind(null, p.id, "rejected")}>ระงับ</ActionButton>}
       </div>
     </li>
   );
 
   return (
     <>
-      <div className="page-head"><div><h1>นักเรียนและผู้ปกครอง</h1><p>อนุมัติบัญชี และเชื่อมผู้ปกครองกับลูก เพื่อให้ผู้ปกครองดูความคืบหน้าได้</p></div></div>
+      <div className="page-head"><div><h1>สมาชิก</h1><p>ทุกคนสมัครได้เอง เชื่อมผู้ปกครองกับลูกเพื่อให้ดูความคืบหน้าได้ และระงับบัญชีได้หากจำเป็น</p></div></div>
       <div className="cols">
         <div>
           <section className="card"><h2>นักเรียน ({students.length})</h2>

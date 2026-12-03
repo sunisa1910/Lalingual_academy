@@ -25,7 +25,8 @@ function LoginForm() {
       setError(error.message.includes("confirm") ? "กรุณายืนยันอีเมลก่อน (เช็คกล่องจดหมาย)" : "อีเมลหรือรหัสผ่านไม่ถูกต้อง");
       return;
     }
-    router.replace(params.get("next") || "/dashboard");
+    const next = params.get("next");
+    router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
     router.refresh();
   }
 
@@ -36,7 +37,7 @@ function LoginForm() {
       {error && <p className="err" role="alert">{error}</p>}
       <button className="btn btn-pink" disabled={busy}>{busy ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}</button>
       <p className="small muted" style={{ textAlign: "center" }}>
-        ยังไม่มีบัญชี? <Link href="/signup">สมัครสมาชิก</Link>
+        ยังไม่มีบัญชี? <Link href={`/signup${params.get("next") ? `?next=${encodeURIComponent(params.get("next")!)}` : ""}`}>สมัครสมาชิก</Link>
       </p>
     </form>
   );

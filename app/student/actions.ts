@@ -18,3 +18,10 @@ export async function setComplete(lessonId: string, done: boolean) {
   if (error) throw new Error(error.message);
   revalidatePath("/student", "layout");
 }
+
+export async function enrollFree(courseId: string) {
+  const { supabase } = await requireProfile("student");
+  const { error } = await supabase.rpc("enroll_free", { course: courseId });
+  if (error) throw new Error(error.message);
+  revalidatePath("/student", "layout");
+}

@@ -16,17 +16,8 @@ export default async function Dashboard() {
     <div className="auth">
       <div className="card" style={{ textAlign: "center" }}>
         <Link href="/"><img src="/images/logo.png" alt="lalingual Academy" /></Link>
-        {profile?.status === "rejected" ? (
-          <>
-            <h1>บัญชียังไม่ได้รับอนุมัติ</h1>
-            <p className="sub">ติดต่อครูหลินทางเพจ Facebook หากคิดว่าเกิดข้อผิดพลาด</p>
-          </>
-        ) : (
-          <>
-            <h1>รอครูอนุมัติบัญชี</h1>
-            <p className="sub">สวัสดีคุณ {profile?.full_name} สมัครเรียบร้อยแล้ว ครูหลินจะอนุมัติบัญชีให้เร็วๆ นี้ แล้วกลับมาเข้าสู่ระบบอีกครั้งได้เลย</p>
-          </>
-        )}
+        <h1>บัญชีถูกระงับชั่วคราว</h1>
+        <p className="sub">ติดต่อครูหลินทาง Messenger หากคิดว่าเกิดข้อผิดพลาด</p>
         <div className="row" style={{ justifyContent: "center" }}>
           <a className="btn btn-line" href="https://m.me/lynportutor" target="_blank" rel="noopener">ทักครูทาง Messenger</a>
           <form action={signOut}><button className="btn btn-navy">ออกจากระบบ</button></form>
