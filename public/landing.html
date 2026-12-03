@@ -76,6 +76,8 @@
   .lang button { font: inherit; border: 0; background: none; color: var(--muted); padding: 6px 8px; cursor: pointer; border-bottom: 2px solid transparent; }
   .lang button[aria-pressed="true"] { color: var(--navy); border-color: var(--pink); }
   .header .btn { padding: 13px 20px; font-size: .97rem; }
+  .login-link { font-weight: 600; font-size: .95rem; text-decoration: none; padding: 6px 4px; border-bottom: 2px solid transparent; }
+  .login-link:hover { border-color: var(--pink); }
   .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--navy); }
   .mobile-nav { display: none; border-top: 1px solid var(--rule); padding: 8px 24px 24px; background: #fff; }
   .mobile-nav a { display: block; padding: 14px 0; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--rule); }
@@ -247,6 +249,7 @@
       <a href="#contact" data-i18n="nav_contact"></a>
     </nav>
     <div class="header-actions">
+      <a class="login-link" href="/login" data-i18n="nav_login"></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -261,6 +264,7 @@
     <a href="#how" data-i18n="nav_how"></a>
     <a href="#courses" data-i18n="nav_courses"></a>
     <a href="#tutor" data-i18n="nav_tutor"></a>
+    <a href="/login" data-i18n="nav_login"></a>
     <a href="#contact" class="btn btn--pink" data-i18n="cta_trial"></a>
   </nav>
 </header>
@@ -438,7 +442,7 @@
 <script>
 const i18n = {
   en: {
-    nav_how: "How it works", nav_courses: "Courses", nav_tutor: "Your tutor", nav_contact: "Contact",
+    nav_how: "How it works", nav_courses: "Courses", nav_tutor: "Your tutor", nav_contact: "Contact", nav_login: "Log in",
     cta_trial: "Book online lessons", btn_courses: "See courses",
     hero_t: "English lessons<br>built around you,<br>at any age",
     hero_p: "Private and small-group lessons, online or in person. Every lesson ends with practice and clear feedback, so you always know what to work on next.",
@@ -483,7 +487,7 @@ const i18n = {
     chat_btn: "Ask us", chat_t: "lalingual Academy", chat_sub: "Quick answers about lessons", chat_ph: "Type your question…"
   },
   th: {
-    nav_how: "เรียนอย่างไร", nav_courses: "คอร์สเรียน", nav_tutor: "ผู้สอน", nav_contact: "ติดต่อ",
+    nav_how: "เรียนอย่างไร", nav_courses: "คอร์สเรียน", nav_tutor: "ผู้สอน", nav_contact: "ติดต่อ", nav_login: "เข้าสู่ระบบ",
     cta_trial: "จองตารางเรียนออนไลน์", btn_courses: "ดูคอร์สเรียน",
     hero_t: "เรียนภาษาอังกฤษ<br>ในแบบของคุณ<br>ทุกวัย ทุกระดับ",
     hero_p: "เรียนตัวต่อตัวหรือกลุ่มเล็ก ทั้งออนไลน์และที่สถานที่ ทุกบทเรียนจบด้วยการฝึกและคำแนะนำที่ชัดเจน คุณจะรู้เสมอว่าต้องพัฒนาอะไรต่อ",
