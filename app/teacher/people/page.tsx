@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import ActionButton from "@/components/ActionButton";
 import { setAccountStatus, linkParent, unlinkParent } from "../actions";
@@ -19,7 +20,7 @@ export default async function People() {
   const Row = ({ p }: { p: P }) => (
     <li>
       <div className="grow">
-        <b>{p.full_name || p.email}</b> <span className={`badge ${p.status === "pending" ? "b-pending" : ""}`}>{STATUS[p.status]}</span>
+        {p.role === "student" ? <Link href={`/teacher/students/${p.id}`}><b>{p.full_name || p.email}</b></Link> : <b>{p.full_name || p.email}</b>} <span className={`badge ${p.status === "pending" ? "b-pending" : ""}`}>{STATUS[p.status]}</span>
         <p className="small muted">{p.email}</p>
         {p.role === "parent" && (
           <p className="small">ลูก: {links?.filter((l) => l.parent_id === p.id).map((l) => (
@@ -39,7 +40,7 @@ export default async function People() {
 
   return (
     <>
-      <div className="page-head"><div><h1>สมาชิก</h1><p>ทุกคนสมัครได้เอง เชื่อมผู้ปกครองกับลูกเพื่อให้ดูความคืบหน้าได้ และระงับบัญชีได้หากจำเป็น</p></div></div>
+      <div className="page-head"><div><h1>นักเรียนและผู้ปกครอง</h1><p>แตะชื่อนักเรียนเพื่อดูแดชบอร์ดรายคน · ผู้ปกครองเชื่อมเองได้ด้วยรหัสในโปรไฟล์ของนักเรียน และระงับบัญชีได้หากจำเป็น</p></div></div>
       <div className="cols">
         <div>
           <section className="card"><h2>นักเรียน ({students.length})</h2>

@@ -3,20 +3,52 @@ import { requireProfile } from "@/lib/auth";
 import { studentCourses } from "@/lib/courses";
 import ActionButton from "@/components/ActionButton";
 import { acceptInvite } from "./actions";
+import { thRange } from "@/lib/time";
 
 export default async function StudentHome() {
   const { supabase, profile } = await requireProfile("student");
   const courses = await studentCourses(supabase, profile.id);
   const invites = courses.filter((c) => c.status === "invited");
   const active = courses.filter((c) => c.status === "active");
-  const { data: pendingPays } = await supabase.from("payments").select("id, courses(title)").eq("student_id", profile.id).eq("status", "pending");
+  const [{ data: pendingPays }, { data: next }, { data: certs }] = await Promise.all([
+    supabase.from("payments").select("id, courses(title)").eq("student_id", profile.id).eq("status", "pending"),
+    supabase.from("class_slots").select("id, starts_at, ends_at, topic").eq("student_id", profile.id).eq("status", "booked")
+      .gt("ends_at", new Date().toISOString()).order("starts_at").limit(3),
+    supabase.from("certificates").select("code, course_title").eq("student_id", profile.id),
+  ]);
+  const totalLessons = courses.reduce((n, c) => n + (c.status === "active" ? c.total : 0), 0);
+  const doneLessons = courses.reduce((n, c) => n + (c.status === "active" ? c.done : 0), 0);
 
   return (
     <>
       <div className="page-head">
         <div><h1>สวัสดี {profile.full_name}</h1><p>เรียนต่อจากที่ค้างไว้ได้เลย</p></div>
-        <Link className="btn btn-pink" href="/courses">ดูคอร์สทั้งหมด</Link>
+        <div className="row">
+          <Link className="btn btn-pink" href="/student/schedule">จองคาบเรียน</Link>
+          <Link className="btn btn-line" href="/courses">ดูคอร์สทั้งหมด</Link>
+        </div>
       </div>
+
+      <div className="stats">
+        <div className="stat"><b>{active.length}</b><span>คอร์สที่เรียนอยู่</span></div>
+        <div className="stat"><b>{doneLessons}/{totalLessons}</b><span>บทเรียนที่เรียนจบ</span></div>
+        <div className="stat"><b>{next?.length ?? 0}</b><span>คาบที่จองไว้</span></div>
+        <div className="stat"><b>{certs?.length ?? 0}</b><span>ใบประกาศ</span></div>
+      </div>
+
+      {!!next?.length && (
+        <section className="card" style={{ marginBottom: 18 }}>
+          <h2>คาบเรียนที่จะถึง</h2>
+          <ul className="list">
+            {next.map((s) => (
+              <li key={s.id}>
+                <div className="grow"><b>{thRange(s.starts_at, s.ends_at)}</b><p className="small muted">{s.topic || "คาบเรียนส่วนตัวกับครูหลิน"}</p></div>
+                <Link className="btn btn-pink btn-sm" href={`/classroom/slot/${s.id}`}>เข้าห้องเรียน</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {pendingPays?.map((p) => (
         <p key={p.id} className="note" style={{ marginBottom: 14 }}>
