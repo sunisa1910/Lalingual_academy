@@ -15,15 +15,15 @@ export type TrackKey =
 export type Format = "one_to_one" | "group" | "self_paced" | "hybrid";
 
 export const AGE_BANDS: { key: AgeBand; label: string; th: string; min: number; max: number }[] = [
-  { key: "little", label: "Little Learners", th: "อนุบาล 3–6 ปี", min: 3, max: 6 },
-  { key: "young", label: "Young Learners", th: "ป.1–3 (7–9 ปี)", min: 7, max: 9 },
-  { key: "junior", label: "Juniors", th: "ป.4–6 (10–12 ปี)", min: 10, max: 12 },
-  { key: "teen", label: "Teens", th: "ม.ต้น (13–15 ปี)", min: 13, max: 15 },
-  { key: "senior_teen", label: "Senior Teens", th: "ม.ปลาย (16–18 ปี)", min: 16, max: 18 },
+  { key: "little", label: "Little Learners", th: "เด็กเล็ก 3–6 ปี", min: 3, max: 6 },
+  { key: "young", label: "Young Learners", th: "เด็ก 7–9 ปี", min: 7, max: 9 },
+  { key: "junior", label: "Juniors", th: "เด็กโต 10–12 ปี", min: 10, max: 12 },
+  { key: "teen", label: "Teens", th: "วัยรุ่น 13–15 ปี", min: 13, max: 15 },
+  { key: "senior_teen", label: "Senior Teens", th: "วัยรุ่น 16–18 ปี", min: 16, max: 18 },
   { key: "adult", label: "Adults", th: "มหาวิทยาลัย / วัยทำงาน 18+", min: 18, max: 99 },
 ];
 
-/** CEFR ladder with the Thai and exam equivalents parents and adults recognise. */
+/** CEFR ladder with the exam equivalents parents and adults recognise. */
 export const LEVELS: { key: Level; label: string; th: string; kids: string; ielts: string }[] = [
   { key: "PreA1", label: "Starter (Pre-A1)", th: "เริ่มต้นจากศูนย์ รู้จักตัวอักษร คำง่ายๆ", kids: "Cambridge Pre A1 Starters", ielts: "—" },
   { key: "A1", label: "Beginner (A1)", th: "พูดประโยคสั้นๆ เรื่องตัวเองได้", kids: "Cambridge A1 Movers", ielts: "2–3" },
@@ -48,11 +48,11 @@ export const SKILLS: { key: SkillKey; label: string; th: string }[] = [
 export const TRACKS: { key: TrackKey; label: string; th: string; who: string }[] = [
   { key: "phonics", label: "Phonics & Early Reading", th: "โฟนิกส์และการอ่านเริ่มต้น", who: "เด็ก 4–9 ปี ที่เริ่มอ่าน" },
   { key: "kids", label: "Kids English", th: "ภาษาอังกฤษสำหรับเด็ก", who: "เด็ก 3–12 ปี เรียนผ่านเพลง เกม เรื่องเล่า" },
-  { key: "school", label: "School & Thai Exams", th: "เสริมโรงเรียนและสอบเข้า", who: "นักเรียน ป.–ม. หลักสูตรไทย/EP, TGAT, A-Level" },
+  { key: "school", label: "School & University Entrance", th: "เสริมโรงเรียนและสอบเข้า", who: "นักเรียนทุกหลักสูตรที่อยากเสริมเกรดหรือเตรียมสอบเข้า" },
   { key: "speaking", label: "Speaking & Pronunciation", th: "พูดและออกเสียง", who: "ทุกวัยที่อยากพูดได้มั่นใจ" },
   { key: "foundations", label: "Grammar & Vocabulary", th: "ไวยากรณ์และคำศัพท์", who: "ปูพื้นฐานให้แน่น" },
   { key: "writing", label: "Writing", th: "การเขียน", who: "วัยรุ่นและผู้ใหญ่ที่ต้องเขียนงาน" },
-  { key: "ielts", label: "IELTS", th: "เตรียมสอบ IELTS", who: "ม.ปลายขึ้นไป เรียนต่อ ทำงาน ย้ายประเทศ" },
+  { key: "ielts", label: "IELTS", th: "เตรียมสอบ IELTS", who: "อายุ 15 ปีขึ้นไป เรียนต่อ ทำงาน ย้ายประเทศ" },
   { key: "work", label: "English for Work", th: "ภาษาอังกฤษเพื่อการทำงาน", who: "วัยทำงาน สัมภาษณ์งาน ธุรกิจ งานบริการ" },
   { key: "life", label: "Life & Travel", th: "ชีวิตประจำวันและเดินทาง", who: "เที่ยว ย้ายไปอยู่ต่างประเทศ Working Holiday" },
 ];
@@ -146,9 +146,9 @@ export const BLUEPRINTS: CourseBlueprint[] = [
     ],
   },
   {
-    key: "young-starters", track: "kids", title: "Young Learners: Starters", subtitle: "Everyday English for ป.1–3",
+    key: "young-starters", track: "kids", title: "Young Learners: Starters", subtitle: "Everyday English for Ages 7–9",
     ages: [7, 9], levels: ["PreA1", "A1"], skills: ["vocabulary", "speaking", "listening"], format: "group", minutes: 50, weeks: 16, rate: 250,
-    description: "ปูพื้นภาษาอังกฤษสำหรับเด็กประถมต้น เรียนคำศัพท์และประโยคใช้จริงตามหัวข้อ ควบคู่การฟัง-พูด เนื้อหาสอดคล้องระดับ Cambridge Pre A1 Starters และหลักสูตรโรงเรียน",
+    description: "ปูพื้นภาษาอังกฤษสำหรับเด็ก 7–9 ปี เรียนคำศัพท์และประโยคใช้จริงตามหัวข้อ ควบคู่การฟัง-พูด เนื้อหาสอดคล้องระดับ Cambridge Pre A1 Starters",
     outcomes: ["ใช้คำศัพท์ระดับ Starters ได้ 300+ คำ", "พูดประโยคง่ายเกี่ยวกับตัวเอง ครอบครัว โรงเรียน", "ฟังคำสั่งและเรื่องสั้นแล้วเข้าใจ"],
     units: [
       U("Me & my school", "แนะนำตัว ของใช้ในห้องเรียน", ["vocabulary", "speaking"], ["Hello, I'm…", "In my school bag", "Classroom instructions", "Review game"]),
@@ -160,7 +160,7 @@ export const BLUEPRINTS: CourseBlueprint[] = [
   {
     key: "junior-flyers", track: "kids", title: "Junior English: Movers → Flyers", subtitle: "Read, Talk & Tell Stories",
     ages: [10, 12], levels: ["A1", "A2"], skills: ["reading", "speaking", "grammar"], format: "group", minutes: 60, weeks: 16, rate: 250,
-    description: "สำหรับเด็ก ป.4–6 ที่อยากอ่าน เล่าเรื่อง และพูดได้ยาวขึ้น เรียนไวยากรณ์ที่ต้องใช้ในชั้นมัธยมผ่านเรื่องราวและโปรเจกต์ เตรียมพร้อมสอบ Cambridge Movers/Flyers และเข้า ม.1",
+    description: "สำหรับเด็ก 10–12 ปี ที่อยากอ่าน เล่าเรื่อง และพูดได้ยาวขึ้น เรียนไวยากรณ์ที่ต้องใช้ในชั้นเรียนที่สูงขึ้นผ่านเรื่องราวและโปรเจกต์ เตรียมพร้อมสอบ Cambridge Movers/Flyers",
     outcomes: ["เล่าเหตุการณ์ในอดีตด้วย past simple", "อ่านเรื่องสั้นแล้วตอบคำถามได้", "เขียนย่อหน้าสั้น 5–6 ประโยค"],
     units: [
       U("Daily life", "present simple, routines", ["grammar", "speaking"], ["My day: present simple", "How often? adverbs of frequency", "Hobbies survey", "Write: my weekend"]),
@@ -170,12 +170,12 @@ export const BLUEPRINTS: CourseBlueprint[] = [
     ],
   },
 
-  // ---------------- School & Thai exams
+  // ---------------- School & university entrance
   {
-    key: "school-mor-ton", track: "school", title: "School English Booster ม.ต้น", subtitle: "Grammar & Reading for Grades 7–9",
+    key: "school-booster", track: "school", title: "School English Booster", subtitle: "Grammar & Reading for Grades 7–9",
     ages: [12, 15], levels: ["A2", "B1"], skills: ["grammar", "reading", "vocabulary"], format: "group", minutes: 60, weeks: 16, rate: 220,
-    description: "เสริมเกรดภาษาอังกฤษ ม.1–3 ตามหลักสูตรแกนกลาง เน้นไวยากรณ์ที่ออกสอบบ่อย การอ่านจับใจความ และคำศัพท์ พร้อมเทคนิคทำข้อสอบโรงเรียนและสอบเข้า ม.4",
-    outcomes: ["ใช้ tenses หลักได้ถูกต้อง", "อ่านบทความ 300 คำแล้วจับใจความได้", "ทำข้อสอบแนวโรงเรียน/สอบเข้า ม.4 ได้มั่นใจขึ้น"],
+    description: "เสริมเกรดภาษาอังกฤษสำหรับวัย 12–15 ปี เน้นไวยากรณ์ที่ออกสอบบ่อย การอ่านจับใจความ และคำศัพท์ พร้อมเทคนิคทำข้อสอบโรงเรียนและสอบเข้า",
+    outcomes: ["ใช้ tenses หลักได้ถูกต้อง", "อ่านบทความ 300 คำแล้วจับใจความได้", "ทำข้อสอบแนวโรงเรียนและสอบเข้าได้มั่นใจขึ้น"],
     units: [
       U("Tenses that matter", "present / past / future", ["grammar"], ["Present simple vs continuous", "Past simple vs continuous", "Present perfect", "Tense mix exam practice"]),
       U("Reading skills", "main idea, detail, inference", ["reading"], ["Finding the main idea", "Scanning for details", "Guessing words from context", "Timed reading practice"]),
@@ -184,9 +184,9 @@ export const BLUEPRINTS: CourseBlueprint[] = [
     ],
   },
   {
-    key: "tgat-alevel", track: "school", title: "TGAT & A-Level English Prep", subtitle: "University Entrance English",
+    key: "university-entrance", track: "school", title: "University Entrance English", subtitle: "Academic Reading, Vocabulary & Test Skills",
     ages: [16, 18], levels: ["B1", "B2"], skills: ["exam", "reading", "grammar"], format: "group", minutes: 90, weeks: 12, rate: 250,
-    description: "ติวภาษาอังกฤษเข้ามหาวิทยาลัย TGAT1 (การสื่อสารภาษาอังกฤษ) และ A-Level English ครบทั้งบทสนทนา คำศัพท์ การอ่าน และไวยากรณ์ พร้อมทำข้อสอบเสมือนจริงและวิเคราะห์จุดอ่อน",
+    description: "เตรียมภาษาอังกฤษสำหรับสอบเข้ามหาวิทยาลัย ครบทั้งบทสนทนา คำศัพท์ การอ่าน และไวยากรณ์ พร้อมทำข้อสอบเสมือนจริงและวิเคราะห์จุดอ่อน",
     outcomes: ["รู้รูปแบบข้อสอบและบริหารเวลาได้", "อ่านบทความวิชาการระดับ B2 ได้เร็วขึ้น", "คะแนนข้อสอบจำลองเพิ่มขึ้นจากครั้งแรก"],
     units: [
       U("Know the test", "รูปแบบข้อสอบและ diagnostic", ["exam"], ["Exam format & scoring", "Diagnostic mock test", "Study plan from your results"]),
@@ -201,7 +201,7 @@ export const BLUEPRINTS: CourseBlueprint[] = [
     key: "speak-confidence", track: "speaking", title: "Speak with Confidence", subtitle: "Real Conversations, No Fear",
     ages: [13, 99], levels: ["A2", "B1"], skills: ["speaking", "listening"], format: "one_to_one", minutes: 60, weeks: 10, rate: 500,
     description: "สำหรับคนที่เรียนมาหลายปีแต่ยังไม่กล้าพูด ฝึกพูดจริงทุกคาบ 70% ของเวลา ด้วยหัวข้อใช้จริง ครูแก้คำผิดและสอนประโยคที่เจ้าของภาษาใช้ จนคุยต่อเนื่องได้ 3–5 นาที",
-    outcomes: ["คุยเรื่องทั่วไปต่อเนื่องได้ 3–5 นาที", "ใช้ประโยคเริ่ม/ต่อ/จบบทสนทนาได้เป็นธรรมชาติ", "ลดการแปลไทยในหัวก่อนพูด"],
+    outcomes: ["คุยเรื่องทั่วไปต่อเนื่องได้ 3–5 นาที", "ใช้ประโยคเริ่ม/ต่อ/จบบทสนทนาได้เป็นธรรมชาติ", "ลดการแปลจากภาษาแม่ในหัวก่อนพูด"],
     units: [
       U("Small talk", "เริ่มบทสนทนาได้", ["speaking"], ["Introducing yourself naturally", "Asking follow-up questions", "Keeping the conversation going"]),
       U("Everyday situations", "เอาตัวรอดในสถานการณ์จริง", ["speaking", "listening"], ["Ordering & asking for help", "Making plans & invitations", "Complaining politely"]),
@@ -210,13 +210,13 @@ export const BLUEPRINTS: CourseBlueprint[] = [
     ],
   },
   {
-    key: "pron-clinic", track: "speaking", title: "Pronunciation Clinic for Thai Speakers", subtitle: "Sound Clear, Be Understood",
+    key: "pron-clinic", track: "speaking", title: "Pronunciation Clinic", subtitle: "Sound Clear, Be Understood",
     ages: [12, 99], levels: ["A2", "B2"], skills: ["pronunciation", "speaking"], format: "one_to_one", minutes: 45, weeks: 8, rate: 550,
-    description: "แก้ปัญหาการออกเสียงที่คนไทยเจอบ่อย: เสียงท้ายคำ s/ed, th, r/l, v/w, สระยาว-สั้น, การเน้นเสียงและทำนองประโยค ฝึกทีละจุดพร้อมอัดเสียงเปรียบเทียบก่อน-หลัง",
+    description: "แก้จุดที่ผู้เรียนภาษาอังกฤษออกเสียงพลาดบ่อย: เสียงท้ายคำ s/ed, th, r/l, v/w, สระยาว-สั้น, การเน้นเสียงและทำนองประโยค ฝึกทีละจุดพร้อมอัดเสียงเปรียบเทียบก่อน-หลัง",
     outcomes: ["ออกเสียงท้ายคำ -s, -ed และพยัญชนะท้ายชัดเจน", "ออกเสียง th, r/l, v/w ได้ถูกต้อง", "เน้นเสียงในคำและประโยคได้เป็นธรรมชาติ"],
     units: [
-      U("Ending sounds", "เสียงท้ายที่คนไทยมักหาย", ["pronunciation"], ["Final consonants: -t -d -k -s", "-s / -es endings", "-ed endings: /t/ /d/ /ɪd/"]),
-      U("Tricky consonants", "เสียงที่ไม่มีในภาษาไทย", ["pronunciation"], ["th: think vs this", "r vs l, v vs w", "Consonant clusters: street, asked"]),
+      U("Ending sounds", "เสียงท้ายคำที่มักหายไป", ["pronunciation"], ["Final consonants: -t -d -k -s", "-s / -es endings", "-ed endings: /t/ /d/ /ɪd/"]),
+      U("Tricky consonants", "เสียงที่หลายภาษาไม่มี", ["pronunciation"], ["th: think vs this", "r vs l, v vs w", "Consonant clusters: street, asked"]),
       U("Vowels & stress", "สระและการเน้นเสียง", ["pronunciation"], ["Long vs short vowels: ship/sheep", "Word stress patterns"]),
       U("Music of English", "ทำนองและการเชื่อมเสียง", ["pronunciation", "speaking"], ["Sentence stress & linking", "Intonation + before/after recording"]),
     ],
@@ -224,14 +224,14 @@ export const BLUEPRINTS: CourseBlueprint[] = [
 
   // ---------------- Grammar & vocabulary
   {
-    key: "grammar-fix", track: "foundations", title: "Grammar Fix for Thai Learners", subtitle: "Stop the Common Mistakes",
+    key: "grammar-fix", track: "foundations", title: "Grammar Fix", subtitle: "Stop the Common Mistakes",
     ages: [13, 99], levels: ["A2", "B1"], skills: ["grammar", "writing", "speaking"], format: "one_to_one", minutes: 60, weeks: 10, rate: 500,
-    description: "แก้จุดผิดที่คนไทยพลาดบ่อยที่สุด เช่น ลืม s/ed, ใช้ a/the ไม่ถูก, tense สับสน, แปลตรงตัวจากไทย เรียนแบบเข้าใจหลักสั้นๆ แล้วใช้จริงทั้งพูดและเขียน",
-    outcomes: ["ใช้ tenses หลัก 6 แบบได้ถูกบริบท", "ใช้ articles และพหูพจน์ถูกต้อง", "ลดข้อผิดพลาดแบบ 'แปลจากไทย'"],
+    description: "แก้จุดผิดที่ผู้เรียนพลาดบ่อย เช่น ลืม s/ed, ใช้ a/the ไม่ถูก, tense สับสน, แปลตรงตัวจากภาษาแม่ เรียนแบบเข้าใจหลักสั้นๆ แล้วใช้จริงทั้งพูดและเขียน",
+    outcomes: ["ใช้ tenses หลัก 6 แบบได้ถูกบริบท", "ใช้ articles และพหูพจน์ถูกต้อง", "ลดข้อผิดพลาดจากการแปลตรงตัว"],
     units: [
       U("Verbs & time", "tense ที่ใช้จริง", ["grammar"], ["He/She + s: present simple", "Past simple: did / was / -ed", "Present perfect vs past simple", "Future: will, going to, present continuous"]),
       U("Nouns & articles", "a / an / the / ไม่มี", ["grammar"], ["Countable vs uncountable", "a, an, the, or nothing?", "Plurals & quantities"]),
-      U("Thai-to-English traps", "ประโยคที่แปลตรงแล้วผิด", ["grammar", "speaking"], ["Have vs there is", "Adjective order & 'very' vs 'so'", "Questions & word order"]),
+      U("Translation traps", "ประโยคที่แปลตรงแล้วผิด", ["grammar", "speaking"], ["Have vs there is", "Adjective order & 'very' vs 'so'", "Questions & word order"]),
     ],
   },
   {
@@ -288,7 +288,7 @@ export const BLUEPRINTS: CourseBlueprint[] = [
   {
     key: "ielts-writing", track: "ielts", title: "IELTS Writing Intensive", subtitle: "Task 1 & Task 2 — Band 6.5+",
     ages: [15, 99], levels: ["B1", "B2"], skills: ["writing", "exam", "grammar"], format: "one_to_one", minutes: 60, weeks: 8, rate: 700,
-    description: "เน้น Writing ซึ่งเป็นพาร์ทที่คนไทยได้คะแนนต่ำที่สุด ฝึกทุกประเภทโจทย์ ส่งงานเขียนทุกครั้งพร้อมตรวจตามเกณฑ์จริง (TR/TA, CC, LR, GRA) และแผนแก้จุดอ่อน",
+    description: "เน้น Writing ซึ่งหลายคนรู้สึกว่ายากที่สุด ฝึกทุกประเภทโจทย์ ส่งงานเขียนทุกครั้งพร้อมตรวจตามเกณฑ์จริง (TR/TA, CC, LR, GRA) และแผนแก้จุดอ่อน",
     outcomes: ["เขียน Task 1 ได้ครบทุกประเภทกราฟ/ไดอะแกรม", "เขียน Task 2 ได้ทุกประเภทโจทย์ภายใน 40 นาที", "รู้จุดอ่อนของตัวเองตามเกณฑ์ให้คะแนน"],
     units: [
       U("Task 1 (Academic)", "รายงานข้อมูล", ["writing", "exam"], ["Line & bar charts", "Tables & pie charts", "Maps & processes"]),
@@ -349,7 +349,7 @@ export const BLUEPRINTS: CourseBlueprint[] = [
   {
     key: "english-zero", track: "foundations", title: "English from Zero", subtitle: "เริ่มใหม่ตั้งแต่ศูนย์ สำหรับวัยรุ่นและผู้ใหญ่",
     ages: [11, 99], levels: ["PreA1", "A1"], skills: ["speaking", "vocabulary", "grammar"], format: "one_to_one", minutes: 60, weeks: 8, rate: 500,
-    description: "สำหรับคนที่ไม่มีพื้นฐานหรือทิ้งภาษาอังกฤษไปนาน เริ่มจากการอ่านออกเสียง คำที่ใช้ทุกวัน และประโยคสั้นๆ ที่พูดได้จริง ครูอธิบายเป็นภาษาไทย ไปตามจังหวะของผู้เรียน",
+    description: "สำหรับคนที่ไม่มีพื้นฐานหรือทิ้งภาษาอังกฤษไปนาน เริ่มจากการอ่านออกเสียง คำที่ใช้ทุกวัน และประโยคสั้นๆ ที่พูดได้จริง ครูอธิบายง่าย ไปตามจังหวะของผู้เรียน",
     outcomes: ["แนะนำตัวและคุยเรื่องใกล้ตัวด้วยประโยคสั้นๆ ได้", "ใช้คำศัพท์พื้นฐาน 300+ คำ", "แต่งประโยคบอกเล่า ปฏิเสธ และคำถามพื้นฐานได้"],
     units: [
       U("Sounds & first words", "อ่านออกเสียงและทักทาย", ["speaking", "vocabulary"], ["Letters, sounds & spelling your name", "Greetings & introductions", "Numbers, time & dates"]),
