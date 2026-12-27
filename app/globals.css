@@ -179,3 +179,12 @@ details.bp summary { cursor: pointer; font-weight: 600; color: var(--muted); fon
 .levelmap th { color: var(--muted); font-weight: 600; }
 .outline-unit { font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 10px 14px 4px; }
 @media (max-width: 860px) { .levelmap { font-size: .82rem; } }
+
+/* Placement test */
+.quiz { max-width: 620px; margin: 0 auto; padding: 24px 16px 60px; }
+.quiz-logo { height: 48px; width: auto; margin: 0 auto 18px; }
+.quiz-passage { background: var(--bg); border-radius: 8px; padding: 14px 16px; }
+.quiz-pic { font-size: 4rem; line-height: 1.2; text-align: center; }
+.quiz-opt { font: 600 1.05rem var(--sans); color: var(--navy); text-align: left; padding: 14px 16px; border-radius: 10px; border: 1.5px solid #CDD2E0; background: #fff; cursor: pointer; }
+.quiz-opt.on { border-color: var(--pink); background: var(--blush); }
+@media (max-width: 860px) { .placement-side { order: -1; } }

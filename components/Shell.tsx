@@ -8,6 +8,7 @@ const TEACHER = [
   { href: "/teacher/schedule", label: "ตารางสอน" },
   { href: "/teacher/courses", label: "หลักสูตร" },
   { href: "/teacher/people", label: "นักเรียน" },
+  { href: "/teacher/placement", label: "วัดระดับ" },
   { href: "/teacher/payments", label: "การชำระเงิน" },
   { href: "/teacher/settings", label: "ตั้งค่า" },
 ];

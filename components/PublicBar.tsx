@@ -11,6 +11,7 @@ export default async function PublicBar() {
         <Link href="/"><img src="/images/logo.png" alt="lalingual Academy" /></Link>
         <nav className="topnav" aria-label="Main">
           <Link href="/courses">คอร์สออนไลน์</Link>
+          <Link href="/test">วัดระดับฟรี</Link>
           <Link href="/#tutor">ครูหลิน</Link>
           <Link href="/#contact">ติดต่อ</Link>
         </nav>

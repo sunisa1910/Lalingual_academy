@@ -73,7 +73,8 @@ export default async function Catalogue({ searchParams }: { searchParams: Promis
 
         <section className="card" style={{ marginTop: 28 }}>
           <h2>ไม่แน่ใจว่าอยู่ระดับไหน?</h2>
-          <p className="small muted" style={{ marginBottom: 10 }}>เทียบระดับสากล (CEFR) กับการสอบที่คุ้นเคย ครูจะประเมินระดับให้ฟรีในคาบแรก</p>
+          <p className="small muted" style={{ marginBottom: 10 }}>เทียบระดับสากล (CEFR) กับการสอบที่คุ้นเคย </p>
+          <Link className="btn btn-pink" href="/test" style={{ marginBottom: 12 }}>ทำแบบทดสอบวัดระดับฟรี</Link>
           <div style={{ overflowX: "auto" }}>
             <table className="levelmap">
               <thead><tr><th>ระดับ</th><th>ทำอะไรได้</th><th>เด็ก (Cambridge)</th><th>IELTS</th></tr></thead>
