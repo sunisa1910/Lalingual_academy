@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { syncGoogle } from "@/lib/google-calendar";
 import { requireProfile } from "@/lib/auth";
+import { readySetFor } from "@/lib/word-sets";
 import { blueprint, suggestedPrice, SKILLS, LEVELS, TRACKS, FORMATS } from "@/lib/course-catalog";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -84,9 +85,21 @@ export async function createCourseFromTemplate(key: string) {
     b.units.map((u, i) => ({ course_id: c!.id, position: i, title: u.title, goal: u.goal, skills: u.skills })),
   ).select("id, position");
   ok(uErr);
+  // Vocabulary lessons come with their word set attached.
+  const setOf = new Map<string, string>();
+  for (const title of b.units.flatMap((u) => u.lessons)) {
+    const r = readySetFor(title);
+    if (!r) continue;
+    const { data: have } = await supabase.from("word_sets").select("id").eq("template_key", r.key).limit(1).maybeSingle();
+    if (have) { setOf.set(title, have.id); continue; }
+    const { data: s, error: sErr } = await supabase.from("word_sets").insert({ title: r.title, level: r.level, template_key: r.key }).select("id").single();
+    ok(sErr);
+    ok((await supabase.from("words").insert(r.words.map((w, position) => ({ ...w, position, set_id: s!.id })))).error);
+    setOf.set(title, s!.id);
+  }
   let pos = 0;
   const lessons = b.units.flatMap((u, i) => u.lessons.map((title) => ({
-    course_id: c!.id, unit_id: units!.find((x) => x.position === i)!.id, title, skills: u.skills, position: pos++,
+    course_id: c!.id, unit_id: units!.find((x) => x.position === i)!.id, title, skills: u.skills, position: pos++, word_set_id: setOf.get(title) ?? null,
   })));
   ok((await supabase.from("lessons").insert(lessons)).error);
   redirect(`/teacher/courses/${c!.id}?new=1`);

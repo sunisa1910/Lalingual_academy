@@ -208,3 +208,32 @@ details.bp summary { cursor: pointer; font-weight: 600; color: var(--muted); fon
 .topnav { min-width: 0; overflow-x: auto; }
 .topnav a { white-space: nowrap; padding: 8px 9px; }
 .who { white-space: nowrap; }
+
+/* Vocabulary class (shared screen) and home practice */
+.vc { min-height: 100dvh; background: var(--blush); display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 16px 90px; }
+.vc-top { width: calc(100% + 32px); margin: 0 -16px; background: var(--navy); color: #fff; display: flex; align-items: center; gap: 16px; padding: 12px 18px; }
+.vc-top a { color: #fff; text-decoration: none; padding: 4px 8px; }
+.vc-clock { font-variant-numeric: tabular-nums; opacity: .8; } .vc-clock[data-over="true"] { color: #FFB3C4; opacity: 1; }
+.vc-steps { display: flex; gap: 6px; max-width: 100%; overflow-x: auto; }
+.vc-steps button { font: 600 .88rem var(--sans); white-space: nowrap; color: var(--navy); background: #fff; border: 1.5px solid #E3C9D1; border-radius: 99px; padding: 7px 13px; cursor: pointer; }
+.vc-steps [aria-current] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.vc-card { width: min(640px, 100%); background: #fff; border-radius: 18px; padding: 30px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.vc-card.wide { width: min(900px, 100%); }
+.vc-card label { text-align: left; }
+.vc-pic { font-size: clamp(4rem, 14vw, 7rem); line-height: 1.15; text-align: center; } .vc-pic.small { font-size: 3rem; }
+.vc-word { font-size: clamp(2rem, 7vw, 3.4rem); margin: 0; }
+.vc-mean { font-size: 1.25rem; } .vc-ex { font-size: clamp(1.2rem, 3.6vw, 1.7rem); }
+.vc-ex mark { background: #FFE3EA; color: #A3123D; border-radius: 6px; padding: 0 5px; }
+.vc-count { color: var(--muted); font-size: .9rem; }
+.vc-say { border: 0; background: var(--blush); border-radius: 50%; width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; vertical-align: middle; flex: none; }
+.vc-match { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; width: 100%; } .vc-match > div { display: grid; gap: 10px; }
+.vc-match button, .vc-opts button { font: 600 1rem var(--sans); color: var(--navy); background: #fff; border: 2px solid #CDD2E0; border-radius: 12px; padding: 12px; min-height: 58px; cursor: pointer; overflow-wrap: anywhere; }
+.vc-match button.on { border-color: var(--pink); background: var(--blush); } .vc-match button:disabled, .vc-opts .ok { background: #E3F5EC; border-color: #9BD6B8; color: #146C43; }
+.vc .miss { border-color: #B42318; animation: vc-shake .3s; }
+.vc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.vc-who { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; max-height: 220px; overflow-y: auto; } .vc-who legend { font-weight: 700; margin-bottom: 8px; }
+.vc-saved { text-align: left; width: 100%; margin: 0; padding-left: 22px; }
+.vc-next { position: fixed; bottom: 18px; right: 18px; }
+.wp { max-width: 560px; margin: 0 auto; text-align: center; } .wp .row { justify-content: center; }
+@keyframes vc-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .vc .miss { animation: none; } }

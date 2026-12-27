@@ -7,6 +7,7 @@ const TEACHER = [
   { href: "/teacher", label: "ภาพรวม" },
   { href: "/teacher/schedule", label: "ตารางสอน" },
   { href: "/teacher/courses", label: "หลักสูตร" },
+  { href: "/teacher/words", label: "คำศัพท์" },
   { href: "/teacher/people", label: "นักเรียน" },
   { href: "/teacher/placement", label: "วัดระดับ" },
   { href: "/teacher/payments", label: "การชำระเงิน" },
@@ -18,6 +19,7 @@ const NAV: Record<Profile["role"], { href: string; label: string }[]> = {
   teacher: TEACHER,
   student: [
     { href: "/student", label: "แดชบอร์ด" },
+    { href: "/student/words", label: "คำศัพท์" },
     { href: "/student/schedule", label: "จองตารางเรียน" },
     { href: "/courses", label: "คอร์สทั้งหมด" },
     { href: "/student/profile", label: "โปรไฟล์" },

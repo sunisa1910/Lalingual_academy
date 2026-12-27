@@ -235,10 +235,10 @@ export const BLUEPRINTS: CourseBlueprint[] = [
     ],
   },
   {
-    key: "word-power", track: "foundations", title: "Word Power 1000", subtitle: "Vocabulary You'll Actually Use",
+    key: "word-power", track: "foundations", title: "Word Power", subtitle: "Vocabulary You'll Actually Use",
     ages: [12, 99], levels: ["A2", "B1"], skills: ["vocabulary", "speaking"], format: "hybrid", minutes: 45, weeks: 10, rate: 450,
-    description: "เพิ่มคำศัพท์ใช้บ่อย 1,000 คำ แบ่งตามหัวข้อ เรียนเป็นวลีและ collocations ไม่ท่องเป็นคำเดี่ยว มีแบบทบทวนแบบ spaced repetition ระหว่างสัปดาห์ และใช้คำใหม่ในการพูดทุกคาบ",
-    outcomes: ["รู้และใช้คำศัพท์ใหม่ 1,000 คำในบริบท", "ใช้ collocations ที่เป็นธรรมชาติ", "มีวิธีจำศัพท์ด้วยตัวเองต่อหลังจบคอร์ส"],
+    description: "เรียนคำศัพท์ที่ใช้จริง 120 คำ คาบละ 12 คำ แบ่งตามหัวข้อ เรียนด้วยภาพ เกม และการแต่งประโยคของตัวเอง แล้วทบทวนที่บ้านวันละไม่กี่นาที ระบบเลือกคำที่ใกล้ลืมมาให้เอง",
+    outcomes: ["ใช้คำศัพท์ 120 คำในประโยคของตัวเองได้", "ใช้ collocations ที่เป็นธรรมชาติ", "มีวิธีจำศัพท์ด้วยตัวเองต่อหลังจบคอร์ส"],
     units: [
       U("People & feelings", "บุคลิก อารมณ์", ["vocabulary"], ["Personality adjectives", "Emotions & reactions"]),
       U("Home, food & health", "ชีวิตประจำวัน", ["vocabulary"], ["Daily routines & chores", "Food, cooking & eating out", "Body & health"]),
