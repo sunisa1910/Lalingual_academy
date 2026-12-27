@@ -1,8 +1,10 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { syncGoogle } from "@/lib/google-calendar";
 import { requireProfile } from "@/lib/auth";
-import { blueprint, SKILLS, LEVELS, TRACKS, FORMATS } from "@/lib/course-catalog";
+import { blueprint, suggestedPrice, SKILLS, LEVELS, TRACKS, FORMATS } from "@/lib/course-catalog";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const ok = (error: { message: string } | null) => { if (error) throw new Error(error.message); };
@@ -75,7 +77,7 @@ export async function createCourseFromTemplate(key: string) {
     level: b.levels[0] === b.levels[1] ? lv(b.levels[0]) : `${lv(b.levels[0])}–${lv(b.levels[1])}`,
     age_min: b.ages[0], age_max: b.ages[1], level_from: b.levels[0], level_to: b.levels[1],
     skills: b.skills, format: b.format, minutes_per_lesson: b.minutes, duration_weeks: b.weeks,
-    outcomes: b.outcomes, template_key: b.key,
+    outcomes: b.outcomes, template_key: b.key, price_thb: suggestedPrice(b),
   }).select("id").single();
   ok(error);
   const { data: units, error: uErr } = await supabase.from("course_units").insert(
@@ -232,10 +234,12 @@ export async function removeEnrollment(course_id: string, student_id: string) {
 // ---------- payments ----------
 export async function approvePayment(id: string) {
   const { supabase } = await requireProfile("teacher");
-  const { data: p, error } = await supabase.from("payments").select("course_id, student_id").eq("id", id).single();
+  const { data: p, error } = await supabase.from("payments").select("course_id, student_id, order_id").eq("id", id).single();
   ok(error);
-  ok((await supabase.from("enrollments").upsert({ course_id: p!.course_id, student_id: p!.student_id, status: "active" })).error);
-  ok((await supabase.from("payments").update({ status: "approved", reviewed_at: new Date().toISOString() }).eq("id", id)).error);
+  // With an order, the database opens the course and books the held times itself.
+  if (!p!.order_id) ok((await supabase.from("enrollments").upsert({ course_id: p!.course_id, student_id: p!.student_id, status: "active" })).error);
+  ok((await supabase.from("payments").update({ status: "approved", reviewed_at: new Date().toISOString() }).eq("id", id).eq("status", "pending")).error);
+  after(syncGoogle);
   revalidatePath("/teacher", "layout");
 }
 

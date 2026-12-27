@@ -11,7 +11,7 @@ export default async function StudentHome() {
   const invites = courses.filter((c) => c.status === "invited");
   const active = courses.filter((c) => c.status === "active");
   const [{ data: pendingPays }, { data: next }, { data: certs }] = await Promise.all([
-    supabase.from("payments").select("id, courses(title)").eq("student_id", profile.id).eq("status", "pending"),
+    supabase.from("orders").select("id, status, courses(title)").eq("student_id", profile.id).in("status", ["awaiting", "review"]).gt("hold_until", new Date().toISOString()),
     supabase.from("class_slots").select("id, starts_at, ends_at, topic").eq("student_id", profile.id).eq("status", "booked")
       .gt("ends_at", new Date().toISOString()).order("starts_at").limit(3),
     supabase.from("certificates").select("code, course_title").eq("student_id", profile.id),
@@ -52,7 +52,7 @@ export default async function StudentHome() {
 
       {pendingPays?.map((p) => (
         <p key={p.id} className="note" style={{ marginBottom: 14 }}>
-          รอครูยืนยันการชำระเงิน: <b>{(p.courses as unknown as { title: string } | null)?.title}</b>
+          <Link href={`/student/orders/${p.id}`}>{p.status === "review" ? "รอครูตรวจสลิป" : "รอชำระเงิน"}: <b>{(p.courses as unknown as { title: string } | null)?.title}</b></Link>
         </p>
       ))}
 

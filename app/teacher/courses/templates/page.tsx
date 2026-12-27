@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
-import { AGE_BANDS, BLUEPRINTS, TRACKS, bandsFor, lessonCount } from "@/lib/course-catalog";
+import { AGE_BANDS, BLUEPRINTS, TRACKS, bandsFor, blueprintHours, format, lessonCount, suggestedPrice } from "@/lib/course-catalog";
 import ActionButton from "@/components/ActionButton";
 import CourseTags from "@/components/CourseTags";
 import { createCourseFromTemplate } from "../../actions";
@@ -46,6 +46,7 @@ export default async function Templates({ searchParams }: { searchParams: Promis
             <div><h2 style={{ margin: 0 }}>{b.title}</h2><p className="muted">{b.subtitle}</p></div>
             <p className="small">{b.description}</p>
             <p className="small muted">{b.units.length} หน่วย · {lessonCount(b)} บท · {b.minutes} นาที/บท · ~{b.weeks} สัปดาห์</p>
+            <p><b style={{ color: "var(--pink)", fontSize: "1.2rem" }}>฿{suggestedPrice(b).toLocaleString("th-TH")}</b> <span className="small muted">ราคาแนะนำ{b.format === "group" ? "ต่อคน" : ""} · ฿{b.rate}/ชม. × {blueprintHours(b)} ชม. · {format(b.format)!.th}</span></p>
             <details className="bp">
               <summary>ดูโครงสร้างคอร์ส</summary>
               <ul className="small" style={{ paddingLeft: 18 }}>

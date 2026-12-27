@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import { requireProfile } from "@/lib/auth";
 import { promptPayPayload } from "@/lib/promptpay";
+import { stripeReady, stripeStatus } from "@/lib/stripe";
 import { savePaymentSettings } from "../actions";
 
 export default async function Settings() {
@@ -30,6 +31,16 @@ export default async function Settings() {
           ) : <p className="small muted">บันทึกเลข PromptPay ก่อน แล้ว QR จะขึ้นตรงนี้</p>}
         </section>
       </div>
+      <section className="card stack" style={{ marginTop: 18 }}>
+        <h2 style={{ margin: 0 }}>Stripe {stripeReady() ? <span className="badge b-taught">เปิดใช้แล้ว</span> : <span className="badge b-pending">รอใส่กุญแจ</span>}</h2>
+        {stripeReady() ? <p className="small muted">นักเรียนจ่ายออนไลน์ได้ และระบบยืนยันคอร์สกับเวลาเรียนให้อัตโนมัติ</p> : (
+          <>
+            <p className="small muted">ใส่ค่าเหล่านี้ใน Vercel → Settings → Environment Variables แล้ว deploy ใหม่ ปุ่มจ่ายออนไลน์จะขึ้นเอง ระหว่างนี้ใช้ PromptPay แนบสลิปได้ตามปกติ</p>
+            <ul className="list small">{Object.entries(stripeStatus()).map(([k, ok]) => <li key={k}><code className="grow">{k}</code><span className={`badge ${ok ? "b-taught" : "b-pending"}`}>{ok ? "มีแล้ว" : "ยังไม่มี"}</span></li>)}</ul>
+            <p className="small">Webhook ใน Stripe: <code>https://&lt;โดเมนเว็บ&gt;/api/stripe/webhook</code> เลือก event <code>checkout.session.completed</code> และ <code>checkout.session.async_payment_succeeded</code></p>
+          </>
+        )}
+      </section>
     </>
   );
 }

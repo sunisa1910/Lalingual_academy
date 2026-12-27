@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
+import TodaySchedule from "@/components/TodaySchedule";
+import { todayItems } from "@/lib/today";
 import { STATUS_LABEL, fmtDate } from "@/lib/labels";
 
 export default async function TeacherHome() {
   const { supabase, profile } = await requireProfile("teacher");
-  const [{ data: pending }, { data: courses }, { data: upcoming }] = await Promise.all([
+  const [{ data: pending }, { data: courses }, { data: upcoming }, today] = await Promise.all([
     supabase.from("payments").select("id, amount_thb, courses(title), profiles(full_name, email)").eq("status", "pending").order("created_at"),
     supabase.from("courses").select("id, title, level, lessons(status), enrollments(status)").order("created_at", { ascending: false }),
     supabase.from("lessons").select("id, title, scheduled_at, status, courses(title)")
       .gte("scheduled_at", new Date().toISOString()).order("scheduled_at").limit(5),
+    todayItems(supabase, true),
   ]);
 
   return (
@@ -23,6 +26,7 @@ export default async function TeacherHome() {
 
       <div className="cols">
         <div>
+          <TodaySchedule items={today} />
           <section className="card">
             <h2>หลักสูตรทั้งหมด</h2>
             {!courses?.length ? <p className="empty">ยังไม่มีหลักสูตร เริ่มสร้างหลักสูตรแรกได้เลย</p> : (

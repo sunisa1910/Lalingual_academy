@@ -48,7 +48,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
 
       <div className="cols">
         <div>
-          {sp.new && <p className="note" style={{ marginBottom: 14 }}>สร้างคอร์สจากแม่แบบแล้ว ปรับชื่อ ราคา และบทเรียนได้ตามต้องการ แล้วติ๊ก “เปิดขาย” เมื่อพร้อม</p>}
+          {sp.new && <p className="note" style={{ marginBottom: 14 }}>สร้างคอร์สจากแม่แบบแล้ว ใส่ราคาแนะนำไว้ให้แล้ว ปรับชื่อ ราคา และบทเรียนได้ตามต้องการ แล้วติ๊ก “เปิดขาย” เมื่อพร้อม</p>}
           <section className="card">
             <h2>หน่วยและบทเรียน ({lessons?.length ?? 0} บท)</h2>
             {(() => {

@@ -3,6 +3,7 @@ import { requireProfile } from "@/lib/auth";
 import ActionButton from "@/components/ActionButton";
 import WeekBoard, { type BoardSlot } from "@/components/WeekBoard";
 import CalendarFeed from "@/components/CalendarFeed";
+import { googleEvents } from "@/lib/google-calendar";
 import { addDays, googleCalendarLink, thDateKey, thRange, weekStart } from "@/lib/time";
 import { addSlots, deleteSlot, setSlotClosed, assignStudent, cancelSlotBooking, saveReport } from "./actions";
 
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 type Slot = {
   id: string; starts_at: string; ends_at: string; status: "open" | "booked" | "closed"; course_id: string | null;
-  student_id: string | null; topic: string; report: string; attended: boolean | null;
+  student_id: string | null; hold_until: string | null; topic: string; report: string; attended: boolean | null;
   courses: { title: string } | null; profiles: { full_name: string; nickname: string; email: string } | null;
 };
 
@@ -20,13 +21,14 @@ export default async function TeacherSchedule({ searchParams }: { searchParams: 
   const { supabase, profile } = await requireProfile("teacher");
   const start = weekStart(w);
 
-  const [{ data: slots }, { data: courses }, { data: students }, { data: me }] = await Promise.all([
+  const [{ data: slots }, { data: courses }, { data: students }, { data: me }, own] = await Promise.all([
     supabase.from("class_slots")
-      .select("id, starts_at, ends_at, status, course_id, student_id, topic, report, attended, courses(title), profiles!class_slots_student_id_fkey(full_name, nickname, email)")
+      .select("id, starts_at, ends_at, status, course_id, student_id, hold_until, topic, report, attended, courses!class_slots_course_id_fkey(title), profiles!class_slots_student_id_fkey(full_name, nickname, email)")
       .gte("starts_at", start.toISOString()).lt("starts_at", addDays(start, 7).toISOString()).order("starts_at"),
     supabase.from("courses").select("id, title").order("title"),
     supabase.from("profiles").select("id, full_name, nickname, email").eq("role", "student").eq("status", "approved").order("full_name"),
     supabase.from("profiles").select("calendar_token").eq("id", profile.id).single(),
+    googleEvents(supabase, start, addDays(start, 7)),
   ]);
   const list = (slots ?? []) as unknown as Slot[];
   const nameOf = (p: Slot["profiles"]) => p?.nickname || p?.full_name || p?.email || "";
@@ -34,10 +36,12 @@ export default async function TeacherSchedule({ searchParams }: { searchParams: 
 
   const board: BoardSlot[] = list.map((s) => ({
     id: s.id, starts_at: s.starts_at, ends_at: s.ends_at,
-    state: s.status === "booked" ? "booked" : s.status === "closed" ? "closed" : new Date(s.starts_at) < now ? "past" : "open",
+    state: s.status === "booked" ? "booked" : s.status === "closed" ? "closed" : new Date(s.starts_at) < now ? "past" : s.hold_until && new Date(s.hold_until) > now ? "hold" : "open",
     label: s.status === "booked" ? nameOf(s.profiles) : s.courses?.title ?? (s.status === "closed" ? "ปิดรับ" : "ว่าง"),
     href: `/teacher/schedule?w=${w}&slot=${s.id}`,
   }));
+  board.push(...own.filter((e) => !e.allDay).map((e) => ({ id: e.id, starts_at: e.starts_at, ends_at: e.ends_at, state: "google" as const, label: e.title })));
+  board.sort((a, b) => +new Date(a.starts_at) - +new Date(b.starts_at));
   const sel = list.find((s) => s.id === sp.slot);
   const booked = list.filter((s) => s.status === "booked").length;
   const open = list.filter((s) => s.status === "open" && new Date(s.starts_at) > now).length;
@@ -52,7 +56,7 @@ export default async function TeacherSchedule({ searchParams }: { searchParams: 
         <div className="stat"><b>{open}</b><span>ช่วงว่างที่ยังจองได้</span></div>
       </div>
 
-      <WeekBoard start={start} slots={board} weekParam={w} basePath="/teacher/schedule" legend={["open", "booked", "closed", "past"]} />
+      <WeekBoard start={start} slots={board} weekParam={w} basePath="/teacher/schedule" legend={["open", "booked", "hold", "closed", "past", "google"]} />
 
       <div className="cols" style={{ marginTop: 18 }}>
         <div>
@@ -136,7 +140,7 @@ export default async function TeacherSchedule({ searchParams }: { searchParams: 
               </select>
             </label>
             <button className="btn btn-pink">เพิ่มช่วงเวลา</button>
-            <p className="small muted">ช่วงที่ทับกับเวลาที่มีอยู่แล้วจะถูกข้ามให้อัตโนมัติ · เวลาไทยช้ากว่าซิดนีย์ 3–4 ชม.</p>
+            <p className="small muted">ช่วงที่ทับกับเวลาที่มีอยู่แล้ว หรือกิจกรรมใน Google Calendar ที่เชื่อมไว้ จะถูกข้ามให้อัตโนมัติ · เวลาไทยช้ากว่าซิดนีย์ 3–4 ชม.</p>
           </form>
           {me?.calendar_token && <CalendarFeed token={me.calendar_token} />}
         </div>

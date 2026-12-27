@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function SlipUpload({ courseId, userId }: { courseId: string; userId: string }) {
+export default function SlipUpload({ courseId, userId, orderId }: { courseId: string; userId: string; orderId: string }) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
@@ -20,7 +20,7 @@ export default function SlipUpload({ courseId, userId }: { courseId: string; use
     const path = `${userId}/${courseId}-${Date.now()}.${ext}`;
     const up = await supabase.storage.from("payment-slips").upload(path, file, { contentType: file.type || undefined });
     if (up.error) { setBusy(false); return setErr("อัปโหลดไม่สำเร็จ: " + up.error.message); }
-    const row = await supabase.from("payments").insert({ course_id: courseId, slip_path: path });
+    const row = await supabase.from("payments").insert({ course_id: courseId, slip_path: path, order_id: orderId });
     if (row.error) { setBusy(false); return setErr("บันทึกไม่สำเร็จ: " + row.error.message); }
     router.refresh();
   }

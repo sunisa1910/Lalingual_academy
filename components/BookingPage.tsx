@@ -9,6 +9,7 @@ import { bookSlot, cancelMyBooking } from "@/app/actions/booking";
 
 type Board = { id: string; starts_at: string; ends_at: string; course_id: string | null; course_title: string | null;
   state: "open" | "mine" | "busy"; student_id: string | null; student_name: string | null };
+type Balance = { course_id: string; title: string; total: number; used: number };
 type Mine = { id: string; starts_at: string; ends_at: string; topic: string; report: string; attended: boolean | null;
   student_id: string; profiles: { full_name: string; nickname: string; email: string } | null };
 
@@ -23,12 +24,13 @@ export default async function BookingPage({ supabase, profile, sp, kids = [] }: 
   const base = `/${profile.role}/schedule`;
   const isParent = profile.role === "parent";
 
-  const [{ data: boardRows, error: boardErr }, { data: mineRows }, { data: me }] = await Promise.all([
+  const [{ data: boardRows, error: boardErr }, { data: mineRows }, { data: me }, balances] = await Promise.all([
     supabase.rpc("slot_board", { from_ts: start.toISOString(), to_ts: addDays(start, 7).toISOString() }),
     supabase.from("class_slots")
       .select("id, starts_at, ends_at, topic, report, attended, student_id, profiles!class_slots_student_id_fkey(full_name, nickname, email)")
       .eq("status", "booked").gte("starts_at", addDays(new Date(), -60).toISOString()).order("starts_at"),
     supabase.from("profiles").select("calendar_token").eq("id", profile.id).single(),
+    Promise.all((isParent ? kids : [{ id: profile.id, name: "" }]).map(async (k) => ({ name: k.name, rows: (await supabase.rpc("class_balance", { student: k.id })).data as Balance[] | null }))),
   ]);
   const board = (boardRows ?? []) as Board[];
   const mine = (mineRows ?? []) as unknown as Mine[];
@@ -53,6 +55,10 @@ export default async function BookingPage({ supabase, profile, sp, kids = [] }: 
       {sp.err && <p className="note err" style={{ marginBottom: 14 }}>{sp.err}</p>}
       {boardErr && <p className="note err" style={{ marginBottom: 14 }}>ระบบจองยังไม่พร้อมใช้งาน</p>}
       {isParent && !kids.length && <p className="note" style={{ marginBottom: 14 }}>เชื่อมบัญชีลูกก่อนที่หน้า <Link href="/parent">แดชบอร์ดลูก</Link> แล้วจึงจองให้ลูกได้</p>}
+
+      {balances.flatMap((b) => (b.rows ?? []).map((r) => (
+        <p key={b.name + r.course_id} className="note" style={{ marginBottom: 10 }}>{b.name ? `${b.name} · ` : ""}{r.title}: เหลือจองได้ <b>{Math.max(0, r.total - r.used)}</b> จาก {r.total} คาบ</p>
+      )))}
 
       <WeekBoard start={start} slots={slots} weekParam={w} basePath={base} />
 

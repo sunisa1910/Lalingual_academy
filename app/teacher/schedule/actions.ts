@@ -1,6 +1,8 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { requireProfile } from "@/lib/auth";
+import { googleEvents, syncGoogle } from "@/lib/google-calendar";
 import { fromThai } from "@/lib/time";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -27,8 +29,9 @@ export async function addSlots(f: FormData) {
   }
   const { data: existing } = await supabase.from("class_slots").select("starts_at, ends_at").neq("status", "closed")
     .lt("starts_at", wanted.at(-1)!.ends_at).gt("ends_at", wanted[0].starts_at);
-  const clash = (a: { starts_at: string; ends_at: string }) =>
-    existing?.some((b) => a.starts_at < b.ends_at && b.starts_at < a.ends_at);
+  const own = await googleEvents(supabase, new Date(wanted[0].starts_at), new Date(wanted.at(-1)!.ends_at));
+  const busy = [...(existing ?? []), ...own.filter((e) => !e.allDay)].map((b) => [+new Date(b.starts_at), +new Date(b.ends_at)]);
+  const clash = (a: { starts_at: string; ends_at: string }) => busy.some(([s, e]) => +new Date(a.starts_at) < e && s < +new Date(a.ends_at));
   const rows = wanted.filter((a) => !clash(a) && new Date(a.starts_at) > new Date());
   if (rows.length) ok((await supabase.from("class_slots").insert(rows)).error);
   done();
@@ -53,12 +56,14 @@ export async function assignStudent(f: FormData) {
   ok((await supabase.from("class_slots").update({
     status: "booked", student_id, booked_by: profile.id, booked_at: new Date().toISOString(), topic: str(f, "topic"),
   }).eq("id", id).eq("status", "open")).error);
+  after(syncGoogle);
   done();
 }
 
 export async function cancelSlotBooking(id: string) {
   const { supabase } = await requireProfile("teacher");
   ok((await supabase.rpc("cancel_booking", { slot: id })).error);
+  after(syncGoogle);
   done();
 }
 

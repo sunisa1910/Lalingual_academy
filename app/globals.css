@@ -188,3 +188,18 @@ details.bp summary { cursor: pointer; font-weight: 600; color: var(--muted); fon
 .quiz-opt { font: 600 1.05rem var(--sans); color: var(--navy); text-align: left; padding: 14px 16px; border-radius: 10px; border: 1.5px solid #CDD2E0; background: #fff; cursor: pointer; }
 .quiz-opt.on { border-color: var(--pink); background: var(--blush); }
 @media (max-width: 860px) { .placement-side { order: -1; } }
+
+/* Checkout time picker */
+.pick { display: grid; gap: 14px; max-height: 420px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
+.pick-b { font: 600 .9rem var(--sans); color: #146C43; background: #E3F5EC; border: 1.5px solid transparent; border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+.pick-b.on { background: var(--pink-btn); color: #fff; }
+.s-hold { background: #FFF4DB; color: #8A5A00; }
+.s-google { background: #E4F1FF; color: #1D4FA8; }
+
+/* Profiles and Today's schedule */
+.avatar { border-radius: 50%; object-fit: cover; flex: none; background: var(--blush); color: var(--pink); display: grid; place-items: center; font: 800 1.4rem var(--head); }
+.phead { display: flex; gap: 18px; align-items: center; }
+.today-card { border-top: 5px solid var(--pink); }
+.today-card .list > li.now { background: var(--blush); border-radius: 8px; padding-left: 10px; padding-right: 10px; }
+.today-card time { font-weight: 700; min-width: 92px; }
+.today-card li.done { opacity: .55; }

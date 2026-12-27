@@ -10,6 +10,7 @@ const TEACHER = [
   { href: "/teacher/people", label: "นักเรียน" },
   { href: "/teacher/placement", label: "วัดระดับ" },
   { href: "/teacher/payments", label: "การชำระเงิน" },
+  { href: "/teacher/profile", label: "โปรไฟล์" },
   { href: "/teacher/settings", label: "ตั้งค่า" },
 ];
 const NAV: Record<Profile["role"], { href: string; label: string }[]> = {

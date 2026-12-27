@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import PublicBar from "@/components/PublicBar";
 import { baht } from "@/lib/labels";
+import Avatar from "@/components/Avatar";
 import CourseTags from "@/components/CourseTags";
 import { format, skill, track, ageRange } from "@/lib/course-catalog";
 
@@ -24,16 +25,20 @@ export default async function CourseDetail({ params }: { params: Promise<{ id: s
     else groups.push({ title: r.unit_title, goal: r.unit_goal, lessons: [r.lesson_title] });
   }
 
+  const { data: cards } = await supabase.rpc("teacher_card");
+  const t = (cards as { full_name: string; headline: string; bio: string; qualifications: string; avatar_path: string }[] | null)?.[0];
+
   // Already enrolled or paid?
   const { data: claims } = await supabase.auth.getClaims();
   const uid = claims?.claims?.sub;
+  let rebuy = false;
   let state: "none" | "enrolled" | "pending" = "none";
   if (uid) {
     const [{ data: enr }, { data: pay }] = await Promise.all([
-      supabase.from("enrollments").select("status").match({ course_id: id, student_id: uid }).maybeSingle(),
-      supabase.from("payments").select("id").match({ course_id: id, student_id: uid, status: "pending" }).limit(1),
+      supabase.from("enrollments").select("status, class_credits").match({ course_id: id, student_id: uid }).maybeSingle(),
+      supabase.from("orders").select("id").match({ course_id: id, student_id: uid, status: "review" }).limit(1),
     ]);
-    if (enr && enr.status !== "removed") state = "enrolled";
+    if (enr && enr.status !== "removed") { state = "enrolled"; rebuy = enr.class_credits !== null && course.price_thb > 0; }
     else if (pay?.length) state = "pending";
   }
 
@@ -61,6 +66,12 @@ export default async function CourseDetail({ params }: { params: Promise<{ id: s
                 <ol className="small" style={{ margin: "6px 0 0", paddingLeft: 22 }}>{g.lessons.map((l, i) => <li key={i}>{l}</li>)}</ol>
               </div>
             ))}
+            {t && (t.headline || t.bio) && (
+              <div className="row" style={{ borderTop: "1px solid var(--rule)", paddingTop: 16, alignItems: "flex-start", flexWrap: "nowrap" }}>
+                <Avatar path={t.avatar_path} name={t.full_name} size={64} fallback="/images/tutor.jpg" />
+                <div><b>{t.full_name}</b>{t.headline && <p className="small muted">{t.headline}</p>}<p className="small content">{t.bio}</p></div>
+              </div>
+            )}
           </article>
 
           <aside className="card stack" style={{ position: "sticky", top: 86 }}>
@@ -75,11 +86,14 @@ export default async function CourseDetail({ params }: { params: Promise<{ id: s
               <li>ติดตามความคืบหน้าได้ทั้งนักเรียนและผู้ปกครอง</li>
             </ul>
             {state === "enrolled" ? (
-              <Link className="btn btn-navy" href={`/student/courses/${id}`}>ไปที่คอร์สของฉัน</Link>
+              <>
+                <Link className="btn btn-navy" href={`/student/courses/${id}`}>ไปที่คอร์สของฉัน</Link>
+                {rebuy && <Link className="btn btn-line" href={`/student/checkout/${id}`}>ซื้อคาบเรียนเพิ่มอีกรอบ</Link>}
+              </>
             ) : state === "pending" ? (
               <p className="note">ส่งสลิปแล้ว รอครูยืนยันการชำระเงิน</p>
             ) : uid ? (
-              <Link className="btn btn-pink" href={`/student/checkout/${id}`}>ซื้อคอร์สนี้</Link>
+              <Link className="btn btn-pink" href={`/student/checkout/${id}`}>เลือกเวลาและซื้อคอร์ส</Link>
             ) : (
               <>
                 <Link className="btn btn-pink" href={`/signup?next=/student/checkout/${id}`}>สมัครสมาชิกเพื่อซื้อคอร์ส</Link>

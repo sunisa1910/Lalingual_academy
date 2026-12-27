@@ -5,13 +5,13 @@ export type BoardSlot = {
   id: string;
   starts_at: string;
   ends_at: string;
-  state: "open" | "mine" | "busy" | "booked" | "closed" | "past";
+  state: "open" | "mine" | "busy" | "booked" | "closed" | "past" | "hold" | "google";
   label?: string;
   href?: string;
 };
 
 const LEGEND: [BoardSlot["state"], string][] = [
-  ["open", "ว่าง จองได้"], ["mine", "คาบของฉัน"], ["booked", "มีคนจองแล้ว"], ["busy", "ไม่ว่าง"], ["closed", "ปิดรับ"],
+  ["open", "ว่าง จองได้"], ["mine", "คาบของฉัน"], ["booked", "มีคนจองแล้ว"], ["busy", "ไม่ว่าง"], ["closed", "ปิดรับ"], ["hold", "รอชำระเงิน"], ["google", "Google Calendar"],
 ];
 
 /** 7-day board in Thai time; each slot is a coloured chip, optionally a link. */

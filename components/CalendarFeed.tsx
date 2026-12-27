@@ -12,7 +12,7 @@ export default async function CalendarFeed({ token }: { token: string }) {
   return (
     <section className="card stack">
       <h2>เพิ่มลงปฏิทินในมือถือ</h2>
-      <p className="small muted">กดครั้งเดียว คาบที่จองไว้จะขึ้นในปฏิทินและอัปเดตเองเมื่อมีการจองหรือยกเลิก</p>
+      <p className="small muted">กดครั้งเดียว คาบที่จองไว้จะขึ้นในปฏิทินและอัปเดตเอง ถ้าใช้ Google การจองใหม่อาจขึ้นช้าได้ถึง 1 วัน และต้องเปิดการแจ้งเตือนของปฏิทินนี้ในแอปเอง</p>
       <div className="row">
         <a className="btn btn-navy btn-sm" href={webcal}>iPhone / Apple Calendar</a>
         <a className="btn btn-line btn-sm" target="_blank" rel="noopener"
