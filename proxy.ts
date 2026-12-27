@@ -1,9 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SRC_COOKIE, packSource, sourceFromUrl } from "@/lib/campaign";
 
 // Refreshes the Supabase session cookie and sends signed-out visitors to /login.
 // Real authorisation happens in the database (RLS) and in each page.
 export async function proxy(request: NextRequest) {
+  // Public pages: only remember which campaign link was used.
+  if (/^\/($|courses|test|signup)/.test(request.nextUrl.pathname)) {
+    const res = NextResponse.next({ request });
+    const src = sourceFromUrl(request.nextUrl.searchParams);
+    if (src) res.cookies.set(SRC_COOKIE, packSource(src), { maxAge: 30 * 86400, path: "/", sameSite: "lax", secure: request.nextUrl.protocol === "https:" });
+    return res;
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -36,5 +45,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/notifications/:path*", "/notifications", "/dashboard/:path*", "/teacher/:path*", "/student/:path*", "/parent/:path*", "/classroom/:path*"],
+  matcher: ["/", "/courses/:path*", "/test/:path*", "/signup", "/notifications/:path*", "/notifications", "/dashboard/:path*", "/teacher/:path*", "/student/:path*", "/parent/:path*", "/classroom/:path*"],
 };

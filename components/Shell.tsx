@@ -14,7 +14,7 @@ const TEACHER = [
   { href: "/teacher/settings", label: "ตั้งค่า" },
 ];
 const NAV: Record<Profile["role"], { href: string; label: string }[]> = {
-  manager: [...TEACHER, { href: "/teacher/team", label: "สิทธิ์ผู้ใช้" }],
+  manager: [{ href: "/teacher/admin", label: "ผู้ดูแล" }, ...TEACHER.filter((n) => n.href !== "/teacher/profile")],
   teacher: TEACHER,
   student: [
     { href: "/student", label: "แดชบอร์ด" },

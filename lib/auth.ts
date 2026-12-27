@@ -30,6 +30,6 @@ export async function requireProfile(role?: Role) {
   return { supabase, profile };
 }
 
-export const homeFor = (role: Role) => (role === "manager" ? "/teacher" : `/${role}`);
+export const homeFor = (role: Role) => (role === "manager" ? "/teacher/admin" : `/${role}`);
 export const isStaff = (role: Role) => role === "teacher" || role === "manager";
 

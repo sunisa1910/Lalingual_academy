@@ -24,13 +24,14 @@ export default async function BookingPage({ supabase, profile, sp, kids = [] }: 
   const base = `/${profile.role}/schedule`;
   const isParent = profile.role === "parent";
 
-  const [{ data: boardRows, error: boardErr }, { data: mineRows }, { data: me }, balances] = await Promise.all([
+  const [{ data: boardRows, error: boardErr }, { data: mineRows }, { data: me }, balances, { data: sys }] = await Promise.all([
     supabase.rpc("slot_board", { from_ts: start.toISOString(), to_ts: addDays(start, 7).toISOString() }),
     supabase.from("class_slots")
       .select("id, starts_at, ends_at, topic, report, attended, student_id, profiles!class_slots_student_id_fkey(full_name, nickname, email)")
       .eq("status", "booked").gte("starts_at", addDays(new Date(), -60).toISOString()).order("starts_at"),
     supabase.from("profiles").select("calendar_token").eq("id", profile.id).single(),
     Promise.all((isParent ? kids : [{ id: profile.id, name: "" }]).map(async (k) => ({ name: k.name, rows: (await supabase.rpc("class_balance", { student: k.id })).data as Balance[] | null }))),
+    supabase.from("app_settings").select("cancel_hours").maybeSingle(),
   ]);
   const board = (boardRows ?? []) as Board[];
   const mine = (mineRows ?? []) as unknown as Mine[];
@@ -49,7 +50,7 @@ export default async function BookingPage({ supabase, profile, sp, kids = [] }: 
   return (
     <>
       <div className="page-head">
-        <div><h1>จองตารางเรียน</h1><p>เลือกช่วงสีเขียวเพื่อจอง · เวลาทั้งหมดเป็นเวลาไทย · ยกเลิกเองได้ก่อนเรียน 24 ชม.</p></div>
+        <div><h1>จองตารางเรียน</h1><p>เลือกช่วงสีเขียวเพื่อจอง · เวลาทั้งหมดเป็นเวลาไทย · ยกเลิกเองได้ก่อนเรียน {sys?.cancel_hours ?? 24} ชม.</p></div>
       </div>
       {sp.ok && <p className="note" style={{ marginBottom: 14, background: "#E3F5EC" }}>{sp.ok}</p>}
       {sp.err && <p className="note err" style={{ marginBottom: 14 }}>{sp.err}</p>}

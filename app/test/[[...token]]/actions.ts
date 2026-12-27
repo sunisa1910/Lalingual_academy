@@ -1,4 +1,6 @@
 "use server";
+import { cookies } from "next/headers";
+import { SRC_COOKIE, readSource } from "@/lib/campaign";
 import { createClient } from "@/lib/supabase/server";
 import { levelIndex, type Level } from "@/lib/course-catalog";
 import { placeLevel, versionForAge, type Scores } from "@/lib/placement";
@@ -20,11 +22,12 @@ export async function submitTest(input: {
   const scores = score(version, input.answers ?? {});
   const level = placeLevel(scores.levels);
 
+  const from = readSource((await cookies()).get(SRC_COOKIE)?.value);
   const supabase = await createClient();
   const [{ error }, { data: published }] = await Promise.all([
     supabase.rpc("submit_placement", {
       invite: input.token, p_name: name, p_age: age, p_contact: String(input.contact ?? ""),
-      p_version: version, p_level: level, p_scores: scores, p_writing: String(input.writing ?? ""),
+      p_version: version, p_level: level, p_scores: scores, p_writing: String(input.writing ?? ""), p_source: from.source, p_campaign: from.campaign,
     }),
     supabase.from("courses").select("id, title, subtitle, age_min, age_max, level_from, level_to").eq("is_published", true),
   ]);

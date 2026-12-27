@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { SRC_COOKIE, readSource } from "@/lib/campaign";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function SignupPage() {
       email: String(f.get("email")),
       password,
       options: {
-        data: { full_name: String(f.get("full_name")), role: String(f.get("role")) },
+        data: { full_name: String(f.get("full_name")), role: String(f.get("role")), ...readSource(document.cookie.split("; ").find((c) => c.startsWith(`${SRC_COOKIE}=`))?.slice(SRC_COOKIE.length + 1)) },
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });
