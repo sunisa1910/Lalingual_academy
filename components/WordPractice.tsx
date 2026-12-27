@@ -37,7 +37,7 @@ export default function WordPractice({ words }: { words: Word[] }) {
 
   if (!w) return (
     <section className="card stack wp">
-      <p className="vc-pic">🎉</p><h2 style={{ margin: 0 }}>จำได้ {right} จาก {words.length} คำ</h2>
+      <h2 style={{ margin: 0 }}>จำได้ {right} จาก {words.length} คำ</h2>
       <p>ปิดท้ายด้วยหนึ่งประโยค ใช้คำว่า <b lang="en">{target.word}</b></p>
       <textarea lang="en" value={text} maxLength={500} onChange={(e) => setText(e.target.value)} style={{ minHeight: 80 }} aria-label="ประโยคของฉัน" placeholder={plain(target.example)} />
       {msg && <p className="err" role="alert">{msg}</p>}
@@ -48,7 +48,6 @@ export default function WordPractice({ words }: { words: Word[] }) {
   return (
     <section className="card stack wp">
       <div className="progress"><span style={{ width: `${(i / words.length) * 100}%` }} /></div>
-      <p className="vc-pic">{w.emoji || "💭"}</p>
       <p lang="en" className="vc-mean">{w.meaning}</p>
       {gapOf(w.example) && <p lang="en" className="muted">{shown === null ? withGap(w.example) : plain(w.example)}</p>}
       {shown === null ? (

@@ -59,7 +59,7 @@ export default async function Words() {
               <ul className="list">
                 {ready.map((r) => (
                   <li key={r.key}>
-                    <div className="grow"><b>{r.title}</b><p className="small muted">{r.level} · {r.words.slice(0, 4).map((w) => `${w.emoji} ${w.word}`).join(", ")}…</p></div>
+                    <div className="grow"><b>{r.title}</b><p className="small muted">{r.level} · {r.words.slice(0, 4).map((w) => w.word).join(", ")}…</p></div>
                     <ActionButton action={addReadySet.bind(null, r.key)}>ใช้ชุดนี้</ActionButton>
                   </li>
                 ))}
@@ -71,8 +71,8 @@ export default async function Words() {
           <h2 style={{ margin: 0 }}>สร้างชุดเอง</h2>
           <label>ชื่อชุด<input name="title" required maxLength={120} placeholder="เช่น At the airport" /></label>
           <label>ระดับ<input name="level" maxLength={20} placeholder="เช่น A2" /></label>
-          <label>คำศัพท์ (บรรทัดละคำ)<textarea name="words" style={{ minHeight: 160 }} placeholder={"gate | the place where you get on a plane | Our gate is B12.\nluggage | bags you travel with | My luggage is heavy."} /></label>
-          <p className="small muted">คำ | ความหมาย | ประโยคตัวอย่าง หรือคัดลอกคอลัมน์จาก Excel / Google Sheets มาวาง · แนะนำ 8–12 คำต่อคาบ</p>
+          <label>คำศัพท์ (บรรทัดละคำ)<textarea name="words" style={{ minHeight: 160 }} placeholder={"gate | the place where you get on a plane | Our gate is B12. | Do you arrive at the gate early or late?\nluggage | bags you travel with | My luggage is heavy. | How much luggage do you take?"} /></label>
+          <p className="small muted">คำ | ความหมาย | ประโยคตัวอย่าง | คำถามชวนคุย หรือคัดลอกคอลัมน์จาก Excel / Google Sheets มาวาง · แนะนำ 8–12 คำต่อคาบ</p>
           <button className="btn btn-pink">สร้างชุด</button>
         </form>
       </div>

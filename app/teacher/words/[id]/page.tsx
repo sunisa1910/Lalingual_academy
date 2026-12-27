@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireProfile } from "@/lib/auth";
 import ActionButton from "@/components/ActionButton";
-import { addWords, deleteSet, deleteWord, saveWord } from "../actions";
+import { rolePlayOf } from "@/lib/word-sets";
+import { addWords, deleteSet, deleteWord, saveRolePlay, saveWord } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -10,8 +11,8 @@ export default async function WordSet({ params }: { params: Promise<{ id: string
   const { id } = await params;
   const { supabase } = await requireProfile("teacher");
   const [{ data: set }, { data: words }, { data: reviews }] = await Promise.all([
-    supabase.from("word_sets").select("id, title, level").eq("id", id).maybeSingle(),
-    supabase.from("words").select("id, word, emoji, meaning, example, note").eq("set_id", id).order("position"),
+    supabase.from("word_sets").select("id, title, level, role_play").eq("id", id).maybeSingle(),
+    supabase.from("words").select("id, word, emoji, meaning, example, note, question").eq("set_id", id).order("position"),
     supabase.from("word_reviews").select("student_id, box, words!inner(set_id), profiles(full_name, nickname, email)").eq("words.set_id", id),
   ]);
   if (!set) notFound();
@@ -45,6 +46,7 @@ export default async function WordSet({ params }: { params: Promise<{ id: string
                     <div className="row" style={{ alignItems: "end" }}><label style={{ width: 90 }}>รูป/อีโมจิ<input name="emoji" defaultValue={w.emoji} maxLength={16} /></label><label className="grow">คำ<input name="word" defaultValue={w.word} required maxLength={80} /></label></div>
                     <label>ความหมาย<input name="meaning" defaultValue={w.meaning} /></label>
                     <label>ตัวอย่าง (คำเป้าหมายอยู่ใน {"{ }"})<input name="example" defaultValue={w.example} /></label>
+                    <label>คำถามชวนคุย<input name="question" defaultValue={w.question} /></label>
                     <label>คำแปลหรือเคล็ดลับ (ไม่บังคับ)<input name="note" defaultValue={w.note} /></label>
                     <div className="row"><button className="btn btn-navy btn-sm">บันทึก</button><ActionButton className="btn btn-danger btn-sm" confirmText={`ลบ ${w.word}?`} action={deleteWord.bind(null, w.id, id)}>ลบคำ</ActionButton></div>
                   </form>
@@ -54,10 +56,19 @@ export default async function WordSet({ params }: { params: Promise<{ id: string
           </ul>
           <form className="stack" action={addWords} style={{ marginTop: 14 }}>
             <input type="hidden" name="set_id" value={id} />
-            <label>เพิ่มคำ (คำ | ความหมาย | ประโยคตัวอย่าง)<textarea name="words" required style={{ minHeight: 80 }} /></label>
+            <label>เพิ่มคำ (คำ | ความหมาย | ประโยคตัวอย่าง | คำถามชวนคุย)<textarea name="words" required style={{ minHeight: 80 }} /></label>
             <button className="btn btn-line" style={{ justifySelf: "start" }}>+ เพิ่ม</button>
           </form>
         </section>
+        <div>
+        <form className="card stack" action={saveRolePlay}>
+          <h2 style={{ margin: 0 }}>บทบาทสมมติ</h2>
+          <input type="hidden" name="id" value={id} />
+          <label>สถานการณ์<textarea name="situation" defaultValue={set.role_play ? rolePlayOf(set.role_play).situation : ""} style={{ minHeight: 60 }} /></label>
+          <label>บทบาท A<input name="a" defaultValue={set.role_play ? rolePlayOf(set.role_play).a : ""} /></label>
+          <label>บทบาท B<input name="b" defaultValue={set.role_play ? rolePlayOf(set.role_play).b : ""} /></label>
+          <button className="btn btn-line btn-sm" style={{ justifySelf: "start" }}>บันทึก</button>
+        </form>
         <section className="card">
           <h2>นักเรียนจำได้แค่ไหน</h2>
           {!by.size ? <p className="small muted">จะขึ้นหลังจบคลาสแรก</p> : [...by].map(([sid, e]) => (
@@ -67,6 +78,7 @@ export default async function WordSet({ params }: { params: Promise<{ id: string
             </div>
           ))}
         </section>
+        </div>
       </div>
     </>
   );

@@ -92,7 +92,7 @@ export async function createCourseFromTemplate(key: string) {
     if (!r) continue;
     const { data: have } = await supabase.from("word_sets").select("id").eq("template_key", r.key).limit(1).maybeSingle();
     if (have) { setOf.set(title, have.id); continue; }
-    const { data: s, error: sErr } = await supabase.from("word_sets").insert({ title: r.title, level: r.level, template_key: r.key }).select("id").single();
+    const { data: s, error: sErr } = await supabase.from("word_sets").insert({ title: r.title, level: r.level, template_key: r.key, role_play: r.rolePlay }).select("id").single();
     ok(sErr);
     ok((await supabase.from("words").insert(r.words.map((w, position) => ({ ...w, position, set_id: s!.id })))).error);
     setOf.set(title, s!.id);
