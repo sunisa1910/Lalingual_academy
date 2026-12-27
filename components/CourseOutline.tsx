@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type OutlineLesson = { id: string; title: string; done: boolean };
+export type OutlineLesson = { id: string; title: string; done: boolean; unit?: string | null };
 
 export default function CourseOutline({
   courseId, title, lessons, current, base = "/student",
@@ -17,6 +17,7 @@ export default function CourseOutline({
       <ol className="outline">
         {lessons.map((l, i) => (
           <li key={l.id}>
+            {l.unit && l.unit !== lessons[i - 1]?.unit && <div className="outline-unit">{l.unit}</div>}
             <Link href={`${base}/lessons/${l.id}`} className={l.id === current ? "on" : ""} aria-current={l.id === current ? "page" : undefined}>
               <span className={`dot ${l.done ? "done" : ""}`} aria-label={l.done ? "เรียนแล้ว" : "ยังไม่เรียน"}>{l.done ? "✓" : ""}</span>
               <span><span className="small muted">บทที่ {i + 1}</span><br />{l.title}</span>

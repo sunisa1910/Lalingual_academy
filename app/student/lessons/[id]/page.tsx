@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireProfile } from "@/lib/auth";
 import { fmtDate, fmtSize } from "@/lib/labels";
 import CourseOutline from "@/components/CourseOutline";
+import { orderedLessons } from "@/lib/courses";
 import ActionButton from "@/components/ActionButton";
 import { setComplete } from "../../actions";
 
@@ -14,8 +15,8 @@ export default async function StudentLesson({ params }: { params: Promise<{ id: 
     .from("lessons").select("id, course_id, title, content, scheduled_at, courses(title)").eq("id", id).single();
   if (!lesson) notFound();
 
-  const [{ data: lessons }, { data: progress }, { data: files }, { data: enr }] = await Promise.all([
-    supabase.from("lessons").select("id, title").eq("course_id", lesson.course_id).order("position"),
+  const [lessons, { data: progress }, { data: files }, { data: enr }] = await Promise.all([
+    orderedLessons(supabase, lesson.course_id),
     supabase.from("lesson_progress").select("lesson_id").eq("student_id", profile.id),
     supabase.from("lesson_files").select("id, name, size_bytes, storage_path").eq("lesson_id", id).order("created_at"),
     supabase.from("enrollments").select("status").match({ course_id: lesson.course_id, student_id: profile.id }).single(),

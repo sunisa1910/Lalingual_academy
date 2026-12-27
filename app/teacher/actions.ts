@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireProfile } from "@/lib/auth";
+import { blueprint, SKILLS, LEVELS, TRACKS, FORMATS } from "@/lib/course-catalog";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const ok = (error: { message: string } | null) => { if (error) throw new Error(error.message); };
@@ -37,17 +38,95 @@ export async function createCourse(f: FormData) {
   redirect(`/teacher/courses/${data!.id}`);
 }
 
+const num = (f: FormData, k: string) => { const v = str(f, k); return v === "" ? null : Math.round(Number(v)) || null; };
+const pick = (v: string, allowed: string[], fallback = "") => (allowed.includes(v) ? v : fallback);
+
 export async function updateCourse(f: FormData) {
   const { supabase } = await requireProfile("teacher");
   const id = str(f, "id");
+  const skillKeys = SKILLS.map((x) => x.key) as string[];
+  const levels = LEVELS.map((x) => x.key) as string[];
   ok((await supabase.from("courses")
     .update({
-      title: str(f, "title"), level: str(f, "level"), description: str(f, "description"),
+      title: str(f, "title"), subtitle: str(f, "subtitle"), level: str(f, "level"), description: str(f, "description"),
       price_thb: Math.max(0, Math.round(Number(str(f, "price_thb")) || 0)),
       is_published: f.get("is_published") === "on",
+      track: pick(str(f, "track"), TRACKS.map((x) => x.key)),
+      age_min: num(f, "age_min"), age_max: num(f, "age_max"),
+      level_from: pick(str(f, "level_from"), levels), level_to: pick(str(f, "level_to"), levels),
+      skills: f.getAll("skills").map(String).filter((k) => skillKeys.includes(k)),
+      format: pick(str(f, "format"), FORMATS.map((x) => x.key), "one_to_one"),
+      minutes_per_lesson: Math.min(240, Math.max(10, num(f, "minutes_per_lesson") ?? 60)),
+      duration_weeks: num(f, "duration_weeks"),
+      outcomes: str(f, "outcomes").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 10),
     })
     .eq("id", id)).error);
   revalidatePath(`/teacher/courses/${id}`);
+}
+
+/** Turn a course blueprint into a real (unpublished) course with units and lessons. */
+export async function createCourseFromTemplate(key: string) {
+  const { supabase } = await requireProfile("teacher");
+  const b = blueprint(key);
+  if (!b) throw new Error("ไม่พบแม่แบบ");
+  const lv = (k: string) => LEVELS.find((x) => x.key === k)?.label.split(" (")[1]?.replace(")", "") ?? k;
+  const { data: c, error } = await supabase.from("courses").insert({
+    title: b.title, subtitle: b.subtitle, description: b.description, track: b.track,
+    level: b.levels[0] === b.levels[1] ? lv(b.levels[0]) : `${lv(b.levels[0])}–${lv(b.levels[1])}`,
+    age_min: b.ages[0], age_max: b.ages[1], level_from: b.levels[0], level_to: b.levels[1],
+    skills: b.skills, format: b.format, minutes_per_lesson: b.minutes, duration_weeks: b.weeks,
+    outcomes: b.outcomes, template_key: b.key,
+  }).select("id").single();
+  ok(error);
+  const { data: units, error: uErr } = await supabase.from("course_units").insert(
+    b.units.map((u, i) => ({ course_id: c!.id, position: i, title: u.title, goal: u.goal, skills: u.skills })),
+  ).select("id, position");
+  ok(uErr);
+  let pos = 0;
+  const lessons = b.units.flatMap((u, i) => u.lessons.map((title) => ({
+    course_id: c!.id, unit_id: units!.find((x) => x.position === i)!.id, title, skills: u.skills, position: pos++,
+  })));
+  ok((await supabase.from("lessons").insert(lessons)).error);
+  redirect(`/teacher/courses/${c!.id}?new=1`);
+}
+
+// ---------- units ----------
+export async function createUnit(f: FormData) {
+  const { supabase } = await requireProfile("teacher");
+  const course_id = str(f, "course_id");
+  const { count } = await supabase.from("course_units").select("id", { count: "exact", head: true }).eq("course_id", course_id);
+  ok((await supabase.from("course_units").insert({ course_id, title: str(f, "title"), goal: str(f, "goal"), position: count ?? 0 })).error);
+  revalidatePath(`/teacher/courses/${course_id}`);
+}
+
+export async function updateUnit(f: FormData) {
+  const { supabase } = await requireProfile("teacher");
+  const course_id = str(f, "course_id");
+  ok((await supabase.from("course_units").update({ title: str(f, "title"), goal: str(f, "goal") }).eq("id", str(f, "id"))).error);
+  revalidatePath(`/teacher/courses/${course_id}`);
+}
+
+export async function deleteUnit(id: string, courseId: string) {
+  const { supabase } = await requireProfile("teacher");
+  ok((await supabase.from("course_units").delete().eq("id", id)).error); // lessons stay, unit_id → null
+  revalidatePath(`/teacher/courses/${courseId}`);
+}
+
+export async function moveUnit(id: string, courseId: string, dir: -1 | 1) {
+  const { supabase } = await requireProfile("teacher");
+  const { data: rows } = await supabase.from("course_units").select("id, position").eq("course_id", courseId).order("position");
+  if (!rows) return;
+  const i = rows.findIndex((r) => r.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= rows.length) return;
+  [rows[i], rows[j]] = [rows[j], rows[i]];
+  await Promise.all(rows.map((r, k) => supabase.from("course_units").update({ position: k }).eq("id", r.id)));
+  revalidatePath(`/teacher/courses/${courseId}`);
+}
+
+export async function setLessonUnit(id: string, courseId: string, unitId: string) {
+  const { supabase } = await requireProfile("teacher");
+  ok((await supabase.from("lessons").update({ unit_id: unitId || null }).eq("id", id)).error);
+  revalidatePath(`/teacher/courses/${courseId}`);
 }
 
 export async function deleteCourse(id: string) {
@@ -63,7 +142,7 @@ export async function createLesson(f: FormData) {
   const { supabase } = await requireProfile("teacher");
   const course_id = str(f, "course_id");
   const { count } = await supabase.from("lessons").select("id", { count: "exact", head: true }).eq("course_id", course_id);
-  ok((await supabase.from("lessons").insert({ course_id, title: str(f, "title"), position: count ?? 0 })).error);
+  ok((await supabase.from("lessons").insert({ course_id, title: str(f, "title"), position: count ?? 0, unit_id: str(f, "unit_id") || null })).error);
   revalidatePath(`/teacher/courses/${course_id}`);
 }
 
@@ -82,12 +161,18 @@ export async function setLessonVisible(id: string, visible: boolean, courseId: s
 
 export async function moveLesson(id: string, courseId: string, dir: -1 | 1) {
   const { supabase } = await requireProfile("teacher");
-  const { data: rows } = await supabase.from("lessons").select("id, position").eq("course_id", courseId).order("position");
-  if (!rows) return;
+  const { data: all } = await supabase.from("lessons").select("id, position, unit_id").eq("course_id", courseId).order("position");
+  if (!all) return;
+  const me = all.find((r) => r.id === id);
+  if (!me) return;
+  const rows = all.filter((r) => r.unit_id === me.unit_id); // move within the same unit
   const i = rows.findIndex((r) => r.id === id), j = i + dir;
-  if (i < 0 || j < 0 || j >= rows.length) return;
-  [rows[i], rows[j]] = [rows[j], rows[i]];
-  await Promise.all(rows.map((r, k) => supabase.from("lessons").update({ position: k }).eq("id", r.id)));
+  if (j < 0 || j >= rows.length) return;
+  const other = rows[j];
+  await Promise.all([
+    supabase.from("lessons").update({ position: other.position }).eq("id", me.id),
+    supabase.from("lessons").update({ position: me.position }).eq("id", other.id),
+  ]);
   revalidatePath(`/teacher/courses/${courseId}`);
 }
 

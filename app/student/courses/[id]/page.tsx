@@ -4,13 +4,14 @@ import { requireProfile } from "@/lib/auth";
 import CourseOutline from "@/components/CourseOutline";
 import ActionButton from "@/components/ActionButton";
 import { acceptInvite } from "../../actions";
+import { orderedLessons } from "@/lib/courses";
 
 export default async function StudentCourse({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { supabase, profile } = await requireProfile("student");
-  const [{ data: course }, { data: lessons }, { data: enr }, { data: progress }] = await Promise.all([
+  const [{ data: course }, lessons, { data: enr }, { data: progress }] = await Promise.all([
     supabase.from("courses").select("id, title, level, description").eq("id", id).single(),
-    supabase.from("lessons").select("id, title").eq("course_id", id).order("position"),
+    orderedLessons(supabase, id),
     supabase.from("enrollments").select("status").match({ course_id: id, student_id: profile.id }).single(),
     supabase.from("lesson_progress").select("lesson_id").eq("student_id", profile.id),
   ]);
